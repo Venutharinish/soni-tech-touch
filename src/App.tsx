@@ -163,7 +163,7 @@ function Desktop() {
   const featureText = desktopFeatures[feature][1]
   return <section id="desktops" className="section desktop-section">
     <div className="shell split">
-      <div className="desktop-art glass" data-reveal><img src={media + 'desktop-960.webp'} srcSet="/media/desktop-480.webp 480w, /media/desktop-720.webp 720w, /media/desktop-960.webp 960w" sizes="(max-width: 800px) 89vw, 43vw" alt="Illustration of a green-lit desktop computer" loading="lazy" /><span aria-hidden="true" /></div>
+      <div className="desktop-art glass" data-reveal><img src={media + 'desktop-960.webp'} srcSet="/media/desktop-480.webp 480w, /media/desktop-720.webp 720w, /media/desktop-960.webp 960w" sizes="(max-width: 800px) 89vw, 43vw" alt="Illustration of a violet-lit desktop computer" loading="lazy" /><span aria-hidden="true" /></div>
       <div data-reveal>
         <p className="eyebrow"><span /> DESKTOP COMPUTERS</p>
         <h2>Build for the way<br />you <em>work.</em></h2>
@@ -179,7 +179,7 @@ function Desktop() {
 }
 
 function Services() {
-  return <section id="services" className="section">
+  return <section id="services" className="section services-section">
     <div className="shell">
       <div className="service-intro split" data-reveal>
         <div><p className="eyebrow"><span /> SERVICE &amp; REPAIR</p><h2>Keep your tech<br /><em>running.</em></h2><p className="section-copy">From routine maintenance to hardware upgrades, find help for the technology you use every day.</p><WhatsApp topic="computer and laptop service" outline>Enquire about service</WhatsApp></div>
