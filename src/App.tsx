@@ -1,9 +1,10 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
 import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, Cpu, HardDrive, Laptop, Menu, MemoryStick, MessageCircle, Monitor, Settings, Wrench, X } from 'lucide-react'
-import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
+import Showcase from './Showcase'
+import { observeNearViewport } from './observeNearViewport'
 
-const Showcase = lazy(() => import('./Showcase'))
+const FeatureDescription = lazy(() => import('./FeatureDescription'))
 const startMotion = () => import('./motion').then(({ setupMotion }) => setupMotion())
 const media = '/media/'
 const enquiry = (topic = 'your products and services') => 'https://wa.me/917904106535?text=' + encodeURIComponent('Hi Soni Tech Touch! I would like to enquire about ' + topic + '.')
@@ -34,7 +35,7 @@ function WhatsApp({ children = 'Enquire on WhatsApp', topic, outline = false }: 
 }
 
 function Brand() {
-  return <a className="brand" href="#top" aria-label="Soni Tech Touch home"><img src={media + 'logo.png'} alt="" width="36" height="36" /><span>SONI <b>TECH TOUCH</b></span></a>
+  return <a className="brand" href="#top" aria-label="Soni Tech Touch home"><img src={media + 'logo-icon.webp'} alt="" width="36" height="36" /><span>SONI <b>TECH TOUCH</b></span></a>
 }
 
 function Header() {
@@ -91,7 +92,7 @@ function Hero() {
       <div className="hero-scene">
         <div className="hero-parallax">
           <div className="hero-arc" aria-hidden="true" />
-          <img className="hero-image" src={media + 'hero-1024.webp'} srcSet="/media/hero-640.webp 640w, /media/hero-1024.webp 1024w, /media/hero-1536.webp 1536w" sizes="(max-width: 800px) 100vw, 70vw" width="1536" height="1024" alt="Illustration of a metallic laptop and green-lit desktop on a studio display platform" fetchPriority="high" />
+          <img className="hero-image" src={media + 'hero-1024.webp'} srcSet="/media/hero-640.webp 640w, /media/hero-768.webp 768w, /media/hero-1024.webp 1024w, /media/hero-1536.webp 1536w" sizes="(max-width: 800px) 100vw, 70vw" width="1536" height="1024" alt="Illustration of a metallic laptop and green-lit desktop on a studio display platform" fetchPriority="high" />
         </div>
       </div>
       <div className="hero-bottom">
@@ -121,17 +122,19 @@ function CategoryCard({ category }: { category: typeof categories[number] }) {
 
 function Desktop() {
   const [feature, setFeature] = useState(0)
+  const [interacted, setInteracted] = useState(false)
+  const featureText = desktopFeatures[feature][1]
   return <section id="desktops" className="section desktop-section">
     <div className="shell split">
-      <div className="desktop-art glass" data-reveal><img src={media + 'desktop-960.webp'} srcSet="/media/desktop-480.webp 480w, /media/desktop-960.webp 960w" sizes="(max-width: 800px) 89vw, 43vw" alt="Illustration of a green-lit desktop computer" loading="lazy" /><span aria-hidden="true" /></div>
+      <div className="desktop-art glass" data-reveal><img src={media + 'desktop-960.webp'} srcSet="/media/desktop-480.webp 480w, /media/desktop-720.webp 720w, /media/desktop-960.webp 960w" sizes="(max-width: 800px) 89vw, 43vw" alt="Illustration of a green-lit desktop computer" loading="lazy" /><span aria-hidden="true" /></div>
       <div data-reveal>
         <p className="eyebrow"><span /> DESKTOP COMPUTERS</p>
         <h2>Build for the way<br />you <em>work.</em></h2>
         <p className="section-copy">Explore desktops and upgrade options for home, study, creative work and beyond.</p>
         <div className="features" role="group" aria-label="Desktop components">
-          {desktopFeatures.map(([name, , Icon], index) => <button type="button" key={name} aria-pressed={feature === index} onClick={() => setFeature(index)}><Icon size={16} />{name}</button>)}
+          {desktopFeatures.map(([name, , Icon], index) => <button type="button" key={name} aria-pressed={feature === index} onClick={() => { setFeature(index); setInteracted(true) }}><Icon size={16} />{name}</button>)}
         </div>
-        <div className="feature-description" aria-live="polite"><AnimatePresence mode="wait" initial={false}><motion.p key={feature} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>{desktopFeatures[feature][1]}</motion.p></AnimatePresence></div>
+        <div className="feature-description" aria-live="polite">{interacted ? <Suspense fallback={<p>{featureText}</p>}><FeatureDescription text={featureText} /></Suspense> : <p>{featureText}</p>}</div>
         <WhatsApp topic="desktop computers">Enquire about desktops</WhatsApp>
       </div>
     </div>
@@ -143,7 +146,7 @@ function Services() {
     <div className="shell">
       <div className="service-intro split" data-reveal>
         <div><p className="eyebrow"><span /> SERVICE &amp; REPAIR</p><h2>Keep your tech<br /><em>running.</em></h2><p className="section-copy">From routine maintenance to hardware upgrades, find help for the technology you use every day.</p><WhatsApp topic="computer and laptop service" outline>Enquire about service</WhatsApp></div>
-        <img className="service-image glass" src={media + 'repair-960.webp'} srcSet="/media/repair-480.webp 480w, /media/repair-960.webp 960w" sizes="(max-width: 800px) 89vw, 43vw" alt="Illustration of computer hardware servicing" loading="lazy" />
+        <img className="service-image glass" src={media + 'repair-960.webp'} srcSet="/media/repair-480.webp 480w, /media/repair-720.webp 720w, /media/repair-960.webp 960w" sizes="(max-width: 800px) 89vw, 43vw" alt="Illustration of computer hardware servicing" loading="lazy" />
       </div>
       <div className="service-list">{services.map(({ name, copy, Icon, id }) => <article key={name} id={id} className="service-card glass" data-reveal>
         <Icon size={23} /><h3>{name}</h3><p>{copy}</p>
@@ -155,21 +158,44 @@ function Services() {
 
 function Film() {
   const [failed, setFailed] = useState(false)
-  return <section id="video" className="section film-section"><div className="shell">
+  const film = useRef<HTMLElement>(null)
+  const [near, setNear] = useState(false)
+  useEffect(() => {
+    if (film.current) return observeNearViewport(film.current, () => setNear(true))
+  }, [])
+  return <section id="video" className="section film-section" ref={film}><div className="shell">
     <div className="section-heading" data-reveal><div><p className="eyebrow"><span /> BRAND FILM</p><h2>Technology in <em>motion.</em></h2></div><p className="section-copy">See the hardware and services behind Soni Tech Touch.</p></div>
-    <div className="film glass"><video controls playsInline preload="none" poster={media + 'hero-1024.webp'} aria-label="Soni Tech Touch brand film" onError={() => setFailed(true)} src={media + 'soni-tech-touch-film.mp4'}><track kind='captions' src='/media/film-en.vtt' srcLang='en' label='English' />{'Your browser does not support video playback.'}</video></div>
+    <div className="film glass"><video controls playsInline preload="none" poster={near ? media + 'hero-1024.webp' : undefined} aria-label="Soni Tech Touch brand film" onError={() => setFailed(true)} src={media + 'soni-tech-touch-film.mp4'}><track kind='captions' src='/media/film-en.vtt' srcLang='en' label='English' />{'Your browser does not support video playback.'}</video></div>
     {failed && <p role="status">The player could not load the film. <a href={media + 'soni-tech-touch-film.mp4'}>Open the MP4</a>.</p>}
   </div></section>
 }
 
 export default function App() {
+  useLayoutEffect(() => {
+    const target = document.getElementById(location.hash.slice(1))
+    target?.scrollIntoView()
+  }, [])
+
   useEffect(() => {
     let active = true
+    let started = false
     let cleanup: void | (() => void)
-    startMotion().then((stop) => active ? cleanup = stop : stop()).catch(console.error)
-    return () => { active = false; cleanup?.() }
+    const hero = document.querySelector('.hero')
+    function start() {
+      if (started || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      started = true
+      removeListeners()
+      startMotion().then((stop) => active ? cleanup = stop : stop()).catch(console.error)
+    }
+    function removeListeners() {
+      window.removeEventListener('scroll', start)
+      hero?.removeEventListener('pointermove', start)
+    }
+    window.addEventListener('scroll', start, { passive: true })
+    hero?.addEventListener('pointermove', start, { passive: true })
+    return () => { active = false; removeListeners(); cleanup?.() }
   }, [])
-  return <MotionConfig reducedMotion="user">
+  return <>
     <a className="skip-link" href="#content">Skip to content</a>
     <Header />
     <main id="content">
@@ -179,7 +205,7 @@ export default function App() {
         <div className="category-grid">{categories.map((category) => <CategoryCard key={category.name} category={category} />)}</div>
         <p className="media-note">Product visuals are illustrative. Ask us about current availability.</p>
       </div></section>
-      <Suspense fallback={<section id="laptops" className="section shell"><h2>Laptops</h2><WhatsApp topic="laptops">Enquire about laptops</WhatsApp></section>}><Showcase /></Suspense>
+      <Showcase />
       <Desktop />
       <Services />
       <Film />
@@ -188,10 +214,10 @@ export default function App() {
         <p className="section-copy" data-reveal>Soni Tech Touch helps you choose, upgrade and maintain the computers you rely on for work, study and everyday life. Talk to us about a new system or get help with the one you already own.</p>
       </div></section>
       <section id="contact" className="section contact"><div className="shell contact-panel glass">
-        <div><p className="eyebrow"><span /> CONTACT</p><h2>Let’s talk <em>tech.</em></h2><a className="phone" href="tel:+917904106535">+91 79041 06535</a></div>
+        <div><p className="eyebrow"><span /> CONTACT</p><h2>Letâ€™s talk <em>tech.</em></h2><a className="phone" href="tel:+917904106535">+91 79041 06535</a></div>
         <WhatsApp>Chat on WhatsApp</WhatsApp>
       </div></section>
     </main>
-    <footer className="footer"><div className="shell"><Brand /><p>© {new Date().getFullYear()} Soni Tech Touch</p><a href="#top">Back to top <ArrowUpRight size={15} /></a></div></footer>
-  </MotionConfig>
+    <footer className="footer"><div className="shell"><Brand /><p>Â© {new Date().getFullYear()} Soni Tech Touch</p><a href="#top">Back to top <ArrowUpRight size={15} /></a></div></footer>
+  </>
 }

@@ -1,9 +1,6 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { MessageCircle } from 'lucide-react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
+import { observeNearViewport } from './observeNearViewport'
 
 const chapters = [
   ['Discover', 'Precision in every detail.', 'Explore the construction of a laptop, from its chassis to the hardware that powers it.'],
@@ -22,74 +19,47 @@ export default function Showcase() {
   const [chapter, setChapter] = useState(0)
   const [enhanced, setEnhanced] = useState(false)
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const showcase = section.current!
     const panel = stage.current!
     const scene = model.current!
-    const lid = scene.querySelector('.model-lid')
-    const layers = scene.querySelectorAll<HTMLElement>('.hardware')
-    const header = document.querySelector<HTMLElement>('.site-header')
-    const media = gsap.matchMedia()
+    const allowMotion = matchMedia('(prefers-reduced-motion: no-preference)')
+    let near = false
+    let disposed = false
+    let started = false
+    let activeChapter = 0
+    let stop: (() => void) | undefined
 
-    media.add({
-      motion: '(prefers-reduced-motion: no-preference)',
-      compact: '(max-width: 849px), (max-height: 599px)',
-      pinFits: '(min-height: 520px)',
-    }, ({ conditions }) => {
-      if (!conditions?.motion) return
-
-      const { compact, pinFits } = conditions
-      showcase.dataset.motion = compact ? 'compact' : 'wide'
-      if (pinFits) showcase.dataset.pinned = ''
-      setEnhanced(true)
-      let activeChapter = 0
-
-      const timeline = gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: {
-          trigger: showcase,
-          pin: pinFits ? panel : false,
-          start: () => {
-            if (!pinFits) return 'top 78%'
-            return compact ? 'top ' + (header?.offsetHeight ?? 0) + 'px' : 'top top'
-          },
-          end: () => {
-            if (!pinFits) return 'bottom 18%'
-            return '+=' + (compact ? panel.clientHeight * 2.2 : innerHeight * 2.8)
-          },
-          scrub: 0.35,
-          invalidateOnRefresh: true,
-        },
-        onUpdate() {
-          const fraction = timeline.progress()
+    function start() {
+      if (!near || !allowMotion.matches || started) return
+      started = true
+      import('./showcaseMotion').then(({ setupShowcaseMotion }) => {
+        if (disposed) return
+        stop = setupShowcaseMotion(showcase, panel, scene, (enabled) => {
+          setEnhanced(enabled)
+          if (!enabled) {
+            activeChapter = 0
+            setChapter(0)
+          }
+        }, (fraction) => {
           if (progress.current) progress.current.style.transform = 'scaleX(' + fraction + ')'
           const nextChapter = Math.min(chapters.length - 1, Math.floor(fraction * chapters.length))
-          if (nextChapter !== activeChapter) {
+          if (activeChapter !== nextChapter) {
             activeChapter = nextChapter
             setChapter(nextChapter)
           }
-        },
-      })
-      timeline.fromTo(scene, { scale: 0.83, opacity: 0.45, rotateZ: -11 }, { scale: 1, opacity: 1, rotateZ: -7, duration: 1 })
-        .to(lid, { rotateX: 100, duration: 1 })
-        .to(lid, { rotateX: 118, duration: 1 }, 2)
-        .to(layers, { z: (i) => compact ? 10 + i * 8 : 18 + i * 12, opacity: 1, duration: 0.85 }, 2)
-        .to(scene, { rotateZ: 4, duration: 1 }, 2)
-        .to(scene, { '--signal': 1, duration: 0.45 }, 3.05)
-        .to(scene, { '--signal': 0.2, duration: 0.5 }, 3.5)
-        .to(layers, { z: 0, duration: 0.75 }, 4)
-        .to(scene, { rotateZ: -10, duration: 1 }, 4)
-        .to(lid, { rotateX: 2, duration: 0.6 }, 4.4)
+        })
+      }).catch(console.error)
+    }
 
-      return () => {
-        delete showcase.dataset.motion
-        delete showcase.dataset.pinned
-        setEnhanced(false)
-        setChapter(0)
-      }
-    })
-
-    return () => media.revert()
+    const stopObserving = observeNearViewport(showcase, () => { near = true; start() })
+    allowMotion.addEventListener('change', start)
+    return () => {
+      disposed = true
+      stopObserving()
+      allowMotion.removeEventListener('change', start)
+      stop?.()
+    }
   }, [])
 
   const [name, title, description] = chapters[chapter]
