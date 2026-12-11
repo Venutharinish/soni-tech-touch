@@ -293,3 +293,107 @@ em { color: var(--emphasis); font-style: normal; }
   .showcase::after { height: calc((100svh - var(--showcase-header)) * 2.2); }
   .showcase-stage { min-height: calc(100svh - var(--showcase-header)); top: var(--showcase-header); }
 }
+
+.hero { --intro-header: 75px; }
+.hero.has-intro { min-height: calc(100svh - var(--intro-header)); }
+.hero-brand-mark { object-fit: contain; margin-bottom: 12px; }
+.hero .actions a { flex-shrink: 0; }
+.hero .hero-copy { padding-block: 60px 102px; }
+.hero .hero-description { margin-block: 20px 23px; }
+.intro-replay, .intro-control, .intro-skip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  color: var(--white);
+  border: 1px solid #e1e7ee55;
+  border-radius: 10px;
+  background: #0c1016eb;
+  font-weight: 750;
+}
+.intro-replay { font-size: .82rem; padding-inline: 10px; white-space: nowrap; pointer-events: auto; }
+.intro-replay:hover, .intro-control:hover, .intro-skip:hover { border-color: var(--lime); color: var(--lime); }
+.cinematic-intro {
+  position: absolute;
+  z-index: 5;
+  inset: 0 0 auto;
+  height: calc(100svh - var(--intro-header));
+  min-height: 285px;
+  overflow: hidden;
+  color: #f5f7f3;
+  background: #03150d;
+  opacity: 1;
+  transition: opacity .36s ease;
+}
+.cinematic-intro.is-exiting { opacity: 0; pointer-events: none; }
+.cinematic-intro::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(90deg,#03150de0 0%,#03150da0 26%,transparent 55%), linear-gradient(0deg,#03150df0,transparent 27%);
+}
+.intro-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.intro-copy {
+  position: absolute;
+  z-index: 1;
+  top: 46%;
+  translate: 0 -50%;
+  left: max(5.5%, calc((100% - 1320px) / 2));
+  width: min(40%, 520px);
+  animation: intro-title-in .5s ease-out both;
+}
+.intro-copy p { font: 700 clamp(2rem, 5.1vw, 5.5rem)/.99 var(--head); letter-spacing: -.07em; text-wrap: balance; }
+.intro-copy strong, .intro-copy span { display: block; color: #c8d6cd; line-height: 1.45; margin-top: 5px; }
+.intro-copy strong { color: #f5f7f3; font-size: clamp(.95rem, 2.1vw, 1.3rem); margin-top: 13px; }
+.intro-copy span:last-child { color: var(--lime); }
+.intro-brand { left: 50%; top: 46%; translate: -50% -50%; width: min(86%, 740px); text-align: center; }
+.intro-brand img { display: block; object-fit: contain; margin: 0 auto 13px; filter: drop-shadow(0 0 23px #c1ef4359); }
+@keyframes intro-title-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.intro-controls {
+  position: absolute;
+  z-index: 2;
+  bottom: 19px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.intro-progress {
+  flex: 1 1 90px;
+  min-width: 0;
+  width: 100%;
+  height: 3px;
+  margin-inline-end: 8px;
+  appearance: none;
+  accent-color: var(--lime);
+  border: 0;
+  border-radius: 10px;
+  background: #ffffff42;
+  color: var(--lime);
+}
+.intro-progress::-webkit-progress-bar { border-radius: 10px; background: #ffffff42; }
+.intro-progress::-webkit-progress-value { border-radius: 10px; background: var(--lime); transition: width .2s linear; }
+.intro-progress::-moz-progress-bar { border-radius: 10px; background: var(--lime); }
+.intro-control { width: 44px; flex: 0 0 44px; }
+.intro-skip { padding-inline: 11px; white-space: nowrap; font-size: .82rem; }
+@media (max-width: 800px) {
+  .hero { --intro-header: 65px; }
+  .hero .hero-copy { padding-block: clamp(32px, 6svh, 56px) 215px; }
+  .hero-brand-mark { width: 36px; height: 36px; margin-bottom: 8px; }
+  .hero .hero-description { margin-block: 15px 17px; }
+  .hero .actions a:last-child { flex: 0 0 auto; }
+  .cinematic-intro::after { background: linear-gradient(180deg,#03150deb 0%,#03150d7d 26%,transparent 49%,transparent 75%,#03150de8 100%); }
+  .intro-copy { top: 15%; translate: 0; width: 88%; }
+  .intro-copy p { font-size: clamp(2rem, 9vw, 4.2rem); }
+  .intro-brand { top: 45%; translate: -50% -50%; }
+  .intro-controls { bottom: 12px; gap: 6px; }
+  .intro-skip { padding-inline: 9px; }
+}
+@media (max-height: 420px) {
+  .intro-copy:not(.intro-brand) { top: 36%; translate: 0 -50%; }
+  .intro-brand img { width: 46px; height: 46px; margin-bottom: 7px; }
+}

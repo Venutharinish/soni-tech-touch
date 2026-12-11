@@ -2,6 +2,8 @@ const videos = new Set([
   '/media/soni-tech-touch-film.mp4',
   '/media/hero-loop-desktop.mp4',
   '/media/hero-loop-mobile.mp4',
+  '/media/homepage-intro-desktop.mp4',
+  '/media/homepage-intro-mobile.mp4',
 ])
 
 export default {

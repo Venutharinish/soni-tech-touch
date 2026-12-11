@@ -1,6 +1,7 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
-import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, Cpu, HardDrive, Laptop, Menu, MemoryStick, MessageCircle, Monitor, Settings, Wrench, X } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, Cpu, HardDrive, Laptop, Menu, MemoryStick, MessageCircle, Monitor, RotateCcw, Settings, Wrench, X } from 'lucide-react'
+import CinematicIntro from './CinematicIntro'
 import HeroBackdrop from './HeroBackdrop'
 import Showcase from './Showcase'
 import { observeNearViewport } from './observeNearViewport'
@@ -78,24 +79,64 @@ function Header() {
   </header>
 }
 
+function canAutoplayIntro() {
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+  return (!location.hash || location.hash === '#top') &&
+    !matchMedia('(prefers-reduced-motion: reduce)').matches && !connection?.saveData
+}
+
 function Hero() {
-  return <section id="top" className="hero" aria-labelledby="hero-heading">
-    <HeroBackdrop />
-    <div className="hero-grid shell">
+  const [intro, setIntro] = useState<'playing' | 'leaving' | 'finished'>(() => canAutoplayIntro() ? 'playing' : 'finished')
+  const [heroReady, setHeroReady] = useState(intro === 'finished')
+  const skipFocus = useRef(false)
+  const prepare = useCallback(() => setHeroReady(true), [])
+  const exit = useCallback((skipped: boolean) => {
+    if (skipped) skipFocus.current = true
+    setHeroReady(true)
+    setIntro('leaving')
+  }, [])
+
+  useEffect(() => {
+    if (intro !== 'leaving') return
+    const timer = window.setTimeout(() => setIntro('finished'), 380)
+    return () => window.clearTimeout(timer)
+  }, [intro])
+
+  useEffect(() => {
+    if (intro === 'finished' && skipFocus.current) {
+      skipFocus.current = false
+      document.getElementById('hero-heading')?.focus({ preventScroll: true })
+    }
+  }, [intro])
+
+  function replay() {
+    document.getElementById('top')?.scrollIntoView({ block: 'start' })
+    setIntro('playing')
+  }
+
+  const showingIntro = intro !== 'finished'
+
+  return <section id="top" className={'hero' + (showingIntro ? ' has-intro' : '')} aria-labelledby={intro === 'playing' ? 'intro-heading' : 'hero-heading'}>
+    {heroReady && <HeroBackdrop enabled={!showingIntro} />}
+    <div className="hero-grid shell" inert={intro === 'playing'}>
       <div className="hero-copy">
+        <img className="hero-brand-mark hero-reveal" src={media + 'logo-icon.webp'} width="44" height="44" alt="Soni Tech Touch" loading="lazy" />
         <p className="eyebrow hero-reveal"><span /> COMPUTER &amp; LAPTOP SALES AND SERVICE</p>
-        <h1 id="hero-heading"><span className="hero-reveal">Power.</span><span className="hero-reveal">Precision.</span><em className="hero-reveal">Performance.</em></h1>
+        <h1 id="hero-heading" tabIndex={-1}><span className="hero-reveal">Power.</span><span className="hero-reveal">Precision.</span><em className="hero-reveal">Performance.</em></h1>
         <p className="hero-description hero-reveal"><strong>Your technology. Our expertise.</strong><br />Discover computing solutions for work, study and everyday life.</p>
         <div className="actions hero-reveal">
           <a className="button primary" href="#products">Explore Products <ArrowUpRight size={17} /></a>
           <a className="button outline" href="#services">Explore Services</a>
+          <WhatsApp outline>Enquire on WhatsApp</WhatsApp>
         </div>
       </div>
       <div className="hero-bottom">
         <a href="#products" className="scroll-link"><ArrowDown size={15} /> Scroll to explore</a>
         <span className="hero-line" />
+        <button type="button" className="intro-replay" onClick={replay}><RotateCcw size={15} aria-hidden="true" /> Replay Intro</button>
       </div>
     </div>
+    {showingIntro && <CinematicIntro exiting={intro === 'leaving'} onPrepare={prepare} onExit={exit} />}
   </section>
 }
 

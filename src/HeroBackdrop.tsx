@@ -14,7 +14,7 @@ function playVideo(video: HTMLVideoElement) {
   void video.play().catch(() => {})
 }
 
-export default function HeroBackdrop() {
+export default function HeroBackdrop({ enabled = true }: { enabled?: boolean }) {
   const scene = useRef<HTMLDivElement>(null)
   const poster = useRef<HTMLImageElement>(null)
   const video = useRef<HTMLVideoElement>(null)
@@ -23,6 +23,7 @@ export default function HeroBackdrop() {
   const [hasFrame, setHasFrame] = useState(false)
 
   useEffect(() => {
+    if (!enabled) return
     const player = video.current!
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
@@ -71,7 +72,7 @@ export default function HeroBackdrop() {
       document.removeEventListener('visibilitychange', syncPlayback)
       player.pause()
     }
-  }, [])
+  }, [enabled])
 
   function togglePlayback() {
     const player = video.current!
@@ -104,12 +105,12 @@ export default function HeroBackdrop() {
         />
       </div>
     </div>
-    <button
+    {enabled && <button
       className="hero-video-toggle"
       type="button"
       onClick={togglePlayback}
       aria-label={playing ? 'Pause background video' : 'Play background video'}
       title={playing ? 'Pause background video' : 'Play background video'}
-    >{playing ? <Pause size={17} aria-hidden="true" /> : <Play size={17} aria-hidden="true" />}</button>
+    >{playing ? <Pause size={17} aria-hidden="true" /> : <Play size={17} aria-hidden="true" />}</button>}
   </>
 }
