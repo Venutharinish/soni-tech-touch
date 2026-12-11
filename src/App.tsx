@@ -38,7 +38,7 @@ const businessAreas = ['Workstation setup and upgrades', 'Networking and connect
 type Request = (service?: string) => void
 
 function Brand() {
-  return <a className="brand" href="#top" aria-label="Soni Tech Touch home">
+  return <a className="brand" href="#top">
     <img src="/media/logo-champagne.webp" alt="" width="36" height="36" />
     <span><strong>SONI TECH TOUCH</strong><small>Technology. Service. Excellence.</small></span>
   </a>
