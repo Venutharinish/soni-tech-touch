@@ -47,8 +47,20 @@ export function setupShowcaseMotion(
       .to(scene, { rotateZ: -10, duration: 1 }, 4)
       .to(lid, { rotateX: 2, duration: 0.6 }, 4.4)
 
-    const refresh = requestAnimationFrame(() => ScrollTrigger.refresh())
+    let refresh = 0
+    function scheduleRefresh() {
+      cancelAnimationFrame(refresh)
+      refresh = requestAnimationFrame(() => ScrollTrigger.refresh())
+    }
+    scheduleRefresh()
+
+    // An expanded service card can move the showcase without resizing the viewport.
+    const content = showcase.closest('main')
+    const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(scheduleRefresh)
+    if (content) observer?.observe(content)
+
     return () => {
+      observer?.disconnect()
       cancelAnimationFrame(refresh)
       onMode(false)
     }
