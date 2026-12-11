@@ -2,5 +2,12 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "soni-tech-touch-v3",
   "compatibility_date": "2026-12-11",
-  "assets": { "directory": "./dist" }
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/media/soni-tech-touch-film.mp4"
+    ]
+  },
+  "main": "./worker/video.js"
 }
