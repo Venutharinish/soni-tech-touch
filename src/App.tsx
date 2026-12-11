@@ -157,8 +157,8 @@ function Film() {
   const [failed, setFailed] = useState(false)
   return <section id="video" className="section film-section"><div className="shell">
     <div className="section-heading" data-reveal><div><p className="eyebrow"><span /> BRAND FILM</p><h2>Technology in <em>motion.</em></h2></div><p className="section-copy">See the hardware and services behind Soni Tech Touch.</p></div>
-    <div className="film glass"><video controls playsInline preload="none" poster={media + 'hero-1024.webp'} aria-label="Soni Tech Touch brand film" onError={() => setFailed(true)} src={media + 'promo.mp4'}>{'Your browser does not support video playback.'}</video></div>
-    {failed && <p role="status">The player could not load the film. <a href={media + 'promo.mp4'}>Open the MP4</a>.</p>}
+    <div className="film glass"><video controls playsInline preload="none" poster={media + 'hero-1024.webp'} aria-label="Soni Tech Touch brand film" onError={() => setFailed(true)} src={media + 'soni-tech-touch-film.mp4'}><track kind='captions' src='/media/film-en.vtt' srcLang='en' label='English' />{'Your browser does not support video playback.'}</video></div>
+    {failed && <p role="status">The player could not load the film. <a href={media + 'soni-tech-touch-film.mp4'}>Open the MP4</a>.</p>}
   </div></section>
 }
 
