@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
 import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, Cpu, HardDrive, Laptop, Menu, MemoryStick, MessageCircle, Monitor, Settings, Wrench, X } from 'lucide-react'
+import HeroBackdrop from './HeroBackdrop'
 import Showcase from './Showcase'
 import { observeNearViewport } from './observeNearViewport'
 
@@ -79,6 +80,7 @@ function Header() {
 
 function Hero() {
   return <section id="top" className="hero" aria-labelledby="hero-heading">
+    <HeroBackdrop />
     <div className="hero-grid shell">
       <div className="hero-copy">
         <p className="eyebrow hero-reveal"><span /> COMPUTER &amp; LAPTOP SALES AND SERVICE</p>
@@ -87,12 +89,6 @@ function Hero() {
         <div className="actions hero-reveal">
           <a className="button primary" href="#products">Explore Products <ArrowUpRight size={17} /></a>
           <a className="button outline" href="#services">Explore Services</a>
-        </div>
-      </div>
-      <div className="hero-scene">
-        <div className="hero-parallax">
-          <div className="hero-arc" aria-hidden="true" />
-          <img className="hero-image" src={media + 'hero-1024.webp'} srcSet="/media/hero-640.webp 640w, /media/hero-768.webp 768w, /media/hero-1024.webp 1024w, /media/hero-1536.webp 1536w" sizes="(max-width: 800px) 100vw, 70vw" width="1536" height="1024" alt="Illustration of a metallic laptop and green-lit desktop on a studio display platform" fetchPriority="high" />
         </div>
       </div>
       <div className="hero-bottom">

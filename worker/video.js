@@ -1,8 +1,12 @@
-const filmPath = '/media/soni-tech-touch-film.mp4'
+const videos = new Set([
+  '/media/soni-tech-touch-film.mp4',
+  '/media/hero-loop-desktop.mp4',
+  '/media/hero-loop-mobile.mp4',
+])
 
 export default {
   async fetch(request, env) {
-    if (new URL(request.url).pathname !== filmPath ||
+    if (!videos.has(new URL(request.url).pathname) ||
         (request.method !== 'GET' && request.method !== 'HEAD')) {
       return env.ASSETS.fetch(request)
     }

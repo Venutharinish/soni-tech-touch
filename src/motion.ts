@@ -15,7 +15,9 @@ export function setupMotion() {
       gsap.ticker.add(tick)
     }
 
-    gsap.to('.hero-scene', { scale: 1.075, y: 36, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
+    if (useSmoothWheel) {
+      gsap.to('.hero-scene', { scale: 1.035, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
+    }
     const entranceAnimations = new Set<Animation>()
     const reveals = new IntersectionObserver((entries) => {
       for (const entry of entries) {

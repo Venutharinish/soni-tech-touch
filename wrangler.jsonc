@@ -6,7 +6,9 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "run_worker_first": [
-      "/media/soni-tech-touch-film.mp4"
+      "/media/soni-tech-touch-film.mp4",
+      "/media/hero-loop-desktop.mp4",
+      "/media/hero-loop-mobile.mp4"
     ]
   },
   "main": "./worker/video.js"
