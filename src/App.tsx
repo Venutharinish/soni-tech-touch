@@ -251,10 +251,10 @@ export default function App() {
         <p className="section-copy" data-reveal>Soni Tech Touch helps you choose, upgrade and maintain the computers you rely on for work, study and everyday life. Talk to us about a new system or get help with the one you already own.</p>
       </div></section>
       <section id="contact" className="section contact"><div className="shell contact-panel glass">
-        <div><p className="eyebrow"><span /> CONTACT</p><h2>Letâ€™s talk <em>tech.</em></h2><a className="phone" href="tel:+917904106535">+91 79041 06535</a></div>
+        <div><p className="eyebrow"><span /> CONTACT</p><h2>Let&rsquo;s talk <em>tech.</em></h2><a className="phone" href="tel:+917904106535">+91 79041 06535</a></div>
         <WhatsApp>Chat on WhatsApp</WhatsApp>
       </div></section>
     </main>
-    <footer className="footer"><div className="shell"><Brand /><p>Â© {new Date().getFullYear()} Soni Tech Touch</p><a href="#top">Back to top <ArrowUpRight size={15} /></a></div></footer>
+    <footer className="footer"><div className="shell"><Brand /><p>&copy; {new Date().getFullYear()} Soni Tech Touch</p><a href="#top">Back to top <ArrowUpRight size={15} /></a></div></footer>
   </>
 }
