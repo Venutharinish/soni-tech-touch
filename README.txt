@@ -1,0 +1,1 @@
+V3 prototype: upload this folder to the existing Cloudflare Worker as a new static assets deployment. Hero and product images are crops of AI concept artwork, not actual inventory. Existing silent promo retained. Contact details pending. No external dependencies.
