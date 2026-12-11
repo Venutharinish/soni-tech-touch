@@ -199,7 +199,7 @@ function Services() {
       <div className="service-list">{services.map(({ name, copy, Icon, id }) => <article key={name} id={id} className="service-card glass" data-reveal>
         <Icon size={21} aria-hidden="true" />
         <div><h3>{name}</h3><p>{copy}</p>
-          <a className="text-link" aria-label={'Enquire about ' + name.toLowerCase()} href={enquiry(name.toLowerCase())} target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <ArrowUpRight size={14} aria-hidden="true" /></a>
+          <a className="text-link" aria-label={'Enquire on WhatsApp about ' + name.toLowerCase()} href={enquiry(name.toLowerCase())} target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <ArrowUpRight size={14} aria-hidden="true" /></a>
         </div>
       </article>)}</div>
     </div>
