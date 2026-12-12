@@ -106,8 +106,8 @@ function Header({ requestBooking }: { requestBooking: Request }) {
 function Hero() {
   return <section className="hero" id="top" aria-labelledby="hero-title">
     <picture className="hero-art">
-      <source media="(max-width: 720px)" srcSet="/media/cobalt-workstation-mobile.webp" />
-      <img src="/media/cobalt-workstation-960.webp" srcSet="/media/cobalt-workstation-960.webp 960w, /media/cobalt-workstation-1536.webp 1536w" sizes="100vw" width="1536" height="1024" alt="" fetchPriority="high" />
+      <source media="(max-width: 720px)" srcSet="/media/white-workstation-mobile.webp" />
+      <img src="/media/white-workstation-960.webp" srcSet="/media/white-workstation-960.webp 960w, /media/white-workstation-1536.webp 1536w" sizes="100vw" width="1536" height="1024" alt="" fetchPriority="high" />
     </picture>
     <div className="hero-lines" aria-hidden="true" />
     <div className="shell hero-inner">
