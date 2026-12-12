@@ -170,7 +170,7 @@ export function Film() {
   }
   return <section className="section film-section" id="video" aria-labelledby="film-title">
     <div className="shell">
-      <header className="section-heading"><div><p className="eyebrow">The 30-second film</p><h2 id="film-title">Technology in <em>motion.</em></h2></div>
+      <header className="section-heading"><div><p className="eyebrow">Our film</p><h2 id="film-title">Technology in <em>motion.</em></h2></div>
         <Enquire about="your products and services" className="button secondary" /></header>
       <div className="film-player">
         <video ref={player} aria-label="Soni Tech Touch promotional film" controls={started} tabIndex={started ? 0 : -1} playsInline preload="none" poster="/media/st-film-poster.webp" src="/media/soni-tech-touch-film.mp4" onError={() => setFailed(true)}>
