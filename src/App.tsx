@@ -1,265 +1,76 @@
-
 import { useEffect, useRef, useState } from 'react'
-import type { ReactNode } from 'react'
-import { ArrowDown, ArrowRight, ArrowUpRight, Cable, Check, ChevronDown, CircleHelp, ClipboardList, LifeBuoy, Menu, MessageCircle, Monitor, Play, ShieldCheck, X } from 'lucide-react'
+import { AnimatePresence, LazyMotion, domAnimation, m } from 'framer-motion'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Lenis from 'lenis'
+import { ArrowRight, ArrowUpRight, ChevronDown, CircleHelp, Menu, MessageCircle, X } from 'lucide-react'
 import Booking from './Booking'
-import Showcase from './Showcase'
-import { dataRecovery, phone, questions, services, tagline, telephone, whatsapp } from './siteContent'
+import Hero from './Hero'
+import Story from './Story'
+import { Desktop, Film, FloatingChat, Products, Services, Why } from './Sections'
+import { dataRecovery, phone, questions, tagline, telephone, whatsapp } from './siteContent'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const recoveryPage = location.pathname.replace(/\/+$/, '') === dataRecovery.path.slice(0, -1)
 const homeLink = (anchor: string) => recoveryPage ? '/' + anchor : anchor
 const params = new URLSearchParams(location.search)
 const recoveryRequested = params.get('service') === dataRecovery.slug
 const recoveryBooking = '/?service=' + dataRecovery.slug
-const navigation = [
-  ['Home', '#top'],
-  ['Products', '#products'],
-  ['Services', '#services'],
-  ['IT Solutions', '#it-solutions'],
-  ['About Us', '#about'],
-  ['Contact Us', '#contact'],
-] as const
+const enquiry = whatsapp('Hi Soni Tech Touch, I’d like to make an enquiry.')
 
-const products = [
-  { title: 'Laptops', image: 'laptop', caption: 'For work, study and creative projects.', href: '#laptops', link: 'Explore laptops' },
-  { title: 'Custom desktops', image: 'desktop', caption: 'Plan a system around your workflow.', href: '#booking', link: 'Discuss a build', service: services[2].title },
-  { title: 'Components & upgrades', image: 'inside', caption: 'Find compatible memory and storage.', href: '#booking', link: 'Explore upgrades', service: services[3].title },
-]
-
-const reasons = [
-  [ClipboardList, 'Clear recommendations', 'We explain the options so you can decide which system, repair or upgrade makes sense for you.'],
-  [ShieldCheck, 'A considered approach', 'We start with your device and the problem you’re seeing, then discuss the work before it begins.'],
-  [LifeBuoy, 'Help beyond the purchase', 'Ask about setup, upgrades or ongoing support as your technology needs change.'],
-] as const
-
-const process = [
-  ['Tell us what you need', 'Share your device model, the issue you’re experiencing, or what you need a new system to do.'],
-  ['Review the options', 'We discuss the work, timing and costs with you so you can decide how to proceed.'],
-  ['Confirm the next step', 'We agree on a plan with you and keep you informed about the service or order.'],
-] as const
-
-const businessAreas = ['Workstation setup and upgrades', 'Networking and connectivity', 'Ongoing support and annual maintenance']
-
-type Request = (service?: string) => void
+const menus: Record<string, [string, string][]> = {
+  Products: [['Laptops', '#laptops'], ['Desktops', '#desktops'], ['Upgrades', '#upgrades'], ['All products', '#products']],
+  Services: [['Service & repair', '#services'], [dataRecovery.title, dataRecovery.path], ['Book a service', '#booking']],
+}
+const links: [string, string][] = [['Video', '#video'], ['About', '#about'], ['Contact', '#contact']]
+const resolve = (href: string) => href.startsWith('#') ? homeLink(href) : href
 
 function Brand() {
   return <a className="brand" href={homeLink('#top')}>
-    <img src="/media/logo.png" alt="" width="379" height="417" />
+    <img src="/media/logo-icon.webp" alt="" width="38" height="42" />
     <span><strong>Soni Tech Touch</strong><small>{tagline}</small></span>
   </a>
 }
 
-function ArrowLink({ href, children, onClick }: { href: string; children: ReactNode; onClick?: () => void }) {
-  return <a className="arrow-link" href={href} onClick={onClick}>{children}<ArrowUpRight size={15} aria-hidden="true" /></a>
+function ArrowLink({ href, children }: { href: string; children: string }) {
+  return <a className="arrow-link" href={href}>{children}<ArrowUpRight size={15} aria-hidden="true" /></a>
 }
 
-function Header({ requestBooking }: { requestBooking: Request }) {
+function Header() {
   const [open, setOpen] = useState(false)
+  const [menu, setMenu] = useState('')
+  const [solid, setSolid] = useState(false)
   const header = useRef<HTMLElement>(null)
-  const menuButton = useRef<HTMLButtonElement>(null)
-  const servicesMenu = useRef<HTMLDetailsElement>(null)
-
-  function closeMenus() {
-    if (servicesMenu.current) servicesMenu.current.open = false
-    setOpen(false)
-  }
+  const close = () => { setOpen(false); setMenu('') }
 
   useEffect(() => {
-    function closeOutside(event: PointerEvent) {
-      if (!header.current?.contains(event.target as Node)) closeMenus()
-    }
-    document.addEventListener('pointerdown', closeOutside)
-    return () => document.removeEventListener('pointerdown', closeOutside)
+    const scroll = () => setSolid(scrollY > 30)
+    const outside = (e: Event) => { if (!header.current?.contains(e.target as Node)) close() }
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') close() }
+    scroll()
+    addEventListener('scroll', scroll, { passive: true })
+    document.addEventListener('pointerdown', outside)
+    addEventListener('keydown', key)
+    return () => { removeEventListener('scroll', scroll); document.removeEventListener('pointerdown', outside); removeEventListener('keydown', key) }
   }, [])
 
-  return <header className="site-header" ref={header} onKeyDown={event => {
-    if (event.key !== 'Escape') return
-    if (servicesMenu.current?.open) {
-      servicesMenu.current.open = false
-      servicesMenu.current.querySelector('summary')?.focus()
-    } else if (open) {
-      setOpen(false)
-      menuButton.current?.focus()
-    }
-  }}>
-    <div className="header-inner shell">
+  return <header className={'site-header' + (solid || open ? ' is-solid' : '')} ref={header}>
+    <div className="shell header-inner">
       <Brand />
-      <div className="header-actions">
-        <a className="icon-button mobile-chat" aria-label="Chat on WhatsApp" href={whatsapp('Hi Soni Tech Touch, I’d like to make an enquiry.')} target="_blank" rel="noopener noreferrer"><MessageCircle size={20} aria-hidden="true" /></a>
-        <button ref={menuButton} className="icon-button menu-button" type="button" aria-expanded={open} aria-controls="main-nav" aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => open ? closeMenus() : setOpen(true)}>{open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
-      </div>
+      <button className="menu-button" type="button" aria-expanded={open} aria-controls="main-nav" aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => { setOpen(!open); setMenu('') }}>{open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
       <nav id="main-nav" className={open ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
-        {navigation.map(([name, href]) => href === '#services' ? <details className="nav-services" ref={servicesMenu} key={href}>
-          <summary>{name} <ChevronDown size={14} aria-hidden="true" /></summary>
-          <div className="nav-services-links">
-            <a href={homeLink(href)} onClick={closeMenus}>All services</a>
-            <a href={dataRecovery.path} aria-current={recoveryPage ? 'page' : undefined} onClick={closeMenus}>{dataRecovery.title}</a>
-          </div>
-        </details> : <a key={href} href={homeLink(href)} onClick={closeMenus}>{name}</a>)}
-        <a href={homeLink('#booking')} className="button primary nav-book-mobile" onClick={() => { requestBooking(); closeMenus() }}>Book a Service</a>
+        {Object.entries(menus).map(([name, items]) => <div className="dropdown" key={name}>
+          <button type="button" aria-expanded={menu === name} onClick={() => setMenu(menu === name ? '' : name)}>{name} <ChevronDown size={14} aria-hidden="true" /></button>
+          <LazyMotion features={domAnimation}><AnimatePresence>{menu === name && <m.div className="dropdown-panel" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: .18 }}>
+            {items.map(([label, href]) => <a key={label} href={resolve(href)} onClick={close}>{label}</a>)}
+          </m.div>}</AnimatePresence></LazyMotion>
+        </div>)}
+        {links.map(([name, href]) => <a key={name} href={homeLink(href)} onClick={close}>{name}</a>)}
+        <a className="button primary nav-cta" href={enquiry} target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <ArrowRight size={16} aria-hidden="true" /></a>
       </nav>
-      <a href={homeLink('#booking')} className="button primary nav-book-desktop" onClick={() => { requestBooking(); closeMenus() }}>Book a Service <ArrowUpRight size={15} aria-hidden="true" /></a>
     </div>
   </header>
-}
-
-function Hero() {
-  return <section className="hero" id="top" aria-labelledby="hero-title">
-    <picture className="hero-art">
-      <source media="(max-width: 720px)" srcSet="/media/cobalt-workstation-mobile.webp" />
-      <img src="/media/cobalt-workstation-960.webp" srcSet="/media/cobalt-workstation-960.webp 960w, /media/cobalt-workstation-1536.webp 1536w" sizes="100vw" width="1536" height="1024" alt="" fetchPriority="high" />
-    </picture>
-    <div className="hero-lines" aria-hidden="true" />
-    <div className="shell hero-inner">
-      <div className="hero-copy">
-        <p className="eyebrow">Engineered for excellence</p>
-        <h1 id="hero-title">Beyond Ordinary <em>Technology.</em></h1>
-        <p>Premium technology, expert service and reliable IT solutions for homes, professionals and growing businesses.</p>
-        <div className="actions">
-          <a className="button primary" href="#services">Explore Our Services <ArrowUpRight size={17} aria-hidden="true" /></a>
-          <a className="button secondary" href="#contact">Contact Us</a>
-        </div>
-      </div>
-      <a className="hero-scroll" href="#services"><ArrowDown size={16} aria-hidden="true" /> Explore STT</a>
-    </div>
-  </section>
-}
-
-function Services({ requestBooking }: { requestBooking: Request }) {
-  return <section className="section services-section" id="services" aria-labelledby="services-title">
-    <div className="shell">
-      <header className="section-heading" data-reveal>
-        <div><p className="eyebrow">Sales, repair &amp; support</p><h2 id="services-title">Technology services with <em>care.</em></h2></div>
-        <p className="section-copy">Find the right computer, fix the one you have, or plan the IT your business needs.</p>
-      </header>
-      <div className="service-grid">
-        {services.map(service => {
-          const { title, description, icon: Icon } = service
-          return <article className="service-card" key={title} data-reveal>
-            <div className="card-icon"><Icon size={24} strokeWidth={1.55} aria-hidden="true" /></div>
-            <h3>{title}</h3>
-            <p>{description}</p>
-            {'path' in service ? <a className="arrow-link service-link" href={service.path} aria-label={'Learn More about ' + title}>
-              Learn More <ArrowUpRight size={15} aria-hidden="true" />
-            </a> : <details className="service-detail">
-              <summary aria-label={'Learn More about ' + title}>Learn More <ChevronDown size={16} aria-hidden="true" /></summary>
-              <p>{service.detail}</p>
-              <ArrowLink href="#booking" onClick={() => requestBooking(title)}>Request this service</ArrowLink>
-            </details>}
-          </article>
-        })}
-      </div>
-    </div>
-  </section>
-}
-
-function Products({ requestBooking }: { requestBooking: Request }) {
-  return <section className="section products-section" id="products" aria-labelledby="products-title">
-    <div className="shell">
-      <header className="section-heading" data-reveal>
-        <div><p className="eyebrow">Featured products</p><h2 id="products-title">Build your <em>setup.</em></h2></div>
-        <p className="section-copy">Explore systems and components. Ask us for current options, compatibility and availability.</p>
-      </header>
-      <div className="product-grid">
-        {products.map(product => <article className="product-card" key={product.title} data-reveal>
-          <img src={'/media/' + product.image + '-960.webp'} alt="" loading="lazy" width="960" height="640" decoding="async" />
-          <div>
-            <h3>{product.title}</h3>
-            <p>{product.caption}</p>
-            <ArrowLink href={product.href} onClick={product.service ? () => requestBooking(product.service) : undefined}>{product.link}</ArrowLink>
-          </div>
-        </article>)}
-      </div>
-      <p className="fine-print">Product imagery is illustrative.</p>
-    </div>
-  </section>
-}
-
-function Business({ requestBooking }: { requestBooking: Request }) {
-  return <section className="section business-section" id="it-solutions" aria-labelledby="business-title">
-    <div className="shell business-panel" data-reveal>
-      <div>
-        <p className="eyebrow">Business IT solutions</p>
-        <h2 id="business-title">Support for the way <em>your team works.</em></h2>
-        <p className="section-copy">Tell us about your team, devices and day-to-day needs. We’ll discuss a support plan that fits your workspace.</p>
-        <a className="button primary" href="#booking" onClick={() => requestBooking(services[6].title)}>Discuss Business IT <ArrowUpRight size={17} aria-hidden="true" /></a>
-      </div>
-      <ul className="business-list">{businessAreas.map((area, index) => {
-        const Icon = [Monitor, Cable, ShieldCheck][index]
-        return <li key={area}><Icon size={24} strokeWidth={1.5} aria-hidden="true" />{area}<Check size={16} aria-hidden="true" /></li>
-      })}</ul>
-    </div>
-  </section>
-}
-
-function About() {
-  return <>
-    <section className="section about-section" id="about" aria-labelledby="about-title">
-      <div className="shell about-layout">
-        <div className="about-image" data-reveal><img src="/media/repair-960.webp" width="960" height="640" alt="Illustration of a technician working on laptop hardware" loading="lazy" decoding="async" /></div>
-        <div data-reveal>
-          <p className="eyebrow">Why choose Soni Tech Touch</p>
-          <h2 id="about-title">Care in <em>every detail.</em></h2>
-          <div className="reasons">
-            {reasons.map(([Icon, title, description]) => <div key={title}><Icon size={22} strokeWidth={1.55} aria-hidden="true" /><div><h3>{title}</h3><p>{description}</p></div></div>)}
-          </div>
-        </div>
-      </div>
-    </section>
-    <section className="section process-section" aria-labelledby="process-title">
-      <div className="shell">
-        <header className="section-heading" data-reveal><div><p className="eyebrow">Our service process</p><h2 id="process-title">Know what <em>comes next.</em></h2></div></header>
-        <ol className="process-list">{process.map(([title, description]) => <li key={title} data-reveal><h3>{title}</h3><p>{description}</p></li>)}</ol>
-      </div>
-    </section>
-    <section className="section trust-section" aria-labelledby="brands-title">
-      <div className="shell trust-layout">
-        <div data-reveal>
-          <p className="eyebrow">Trusted technology brands</p>
-          <h2 id="brands-title">The names behind <em>your hardware.</em></h2>
-          <p className="section-copy">Ask us about compatibility, support or availability for the products you use.</p>
-          <ul className="brand-list"><li>Intel</li><li>AMD</li><li>NVIDIA</li><li>Microsoft</li></ul>
-        </div>
-        <div className="feedback-panel" data-reveal>
-          <MessageCircle size={25} strokeWidth={1.55} aria-hidden="true" />
-          <h3>Customer testimonials</h3>
-          <p>Have we helped with your setup or repair? Tell us about your experience.</p>
-          <a className="button secondary" href={whatsapp('Hi Soni Tech Touch, I’d like to share feedback about my experience.')} target="_blank" rel="noopener noreferrer">Share your experience <ArrowUpRight size={16} aria-hidden="true" /></a>
-        </div>
-      </div>
-    </section>
-  </>
-}
-
-function Film() {
-  const [started, setStarted] = useState(false)
-  const [failed, setFailed] = useState(false)
-  const player = useRef<HTMLVideoElement>(null)
-
-  async function play() {
-    const video = player.current
-    if (!video) return
-    setStarted(true)
-    try { await video.play() } catch {
-      // The browser's native play control remains available.
-    }
-    video.focus({ preventScroll: true })
-  }
-
-  return <section className="section film-section" id="video" aria-labelledby="film-title">
-    <div className="shell film-layout">
-      <div><p className="eyebrow">Brand film</p><h2 id="film-title">Technology in <em>motion.</em></h2><p className="section-copy">A 30-second look at Soni Tech Touch.</p></div>
-      <div>
-        <div className="film-player">
-          <video ref={player} aria-label="Soni Tech Touch brand film" controls={started} tabIndex={started ? 0 : -1} playsInline preload="none" poster="/media/cobalt-workstation-960.webp" src="/media/soni-tech-touch-film.mp4" onError={() => setFailed(true)}>
-            <track kind="captions" src="/media/film-en.vtt" srcLang="en" label="English" />
-          </video>
-          {!started && !failed && <button type="button" className="film-play" onClick={() => void play()}><span><Play size={22} fill="currentColor" aria-hidden="true" /></span>Watch the film</button>}
-        </div>
-        {failed && <p className="fine-print" role="status">The film couldn’t load. <a href="/media/soni-tech-touch-film.mp4">Open the video</a>.</p>}
-      </div>
-    </div>
-  </section>
 }
 
 function FAQ() {
@@ -277,13 +88,11 @@ function FAQ() {
 function Footer() {
   return <footer className="footer"><div className="shell">
     <div className="footer-main">
-      <div><Brand /><p>Computer sales, repair and IT support.</p></div>
+      <div><Brand /><p>Computer &amp; laptop sales and service.<br />Power. Precision. Performance.</p></div>
       <nav aria-label="Footer navigation">
-        {navigation.slice(1).map(([name, href]) => <a href={homeLink(href)} key={href}>{name}</a>)}
-        <a href={dataRecovery.path}>{dataRecovery.title}</a>
-        <a href={homeLink('#faq')}>FAQs</a>
+        {[...menus.Products.slice(0, 3), ...menus.Services.slice(0, 2), ...links, ['FAQs', '#faq']].map(([name, href]) => <a href={resolve(href)} key={name}>{name}</a>)}
       </nav>
-      <div className="footer-contact"><a href={telephone}>{phone}</a><a href={whatsapp('Hi Soni Tech Touch, I’d like to make an enquiry.')} target="_blank" rel="noopener noreferrer">WhatsApp <ArrowUpRight size={14} aria-hidden="true" /></a></div>
+      <div className="footer-contact"><a href={telephone}>{phone}</a><a href={enquiry} target="_blank" rel="noopener noreferrer"><MessageCircle size={15} aria-hidden="true" /> WhatsApp</a><a href="https://sonitechtouch.in/">sonitechtouch.in</a></div>
     </div>
     <div className="footer-meta"><span>&copy; {new Date().getFullYear()} Soni Tech Touch</span><a href="#top">Back to top <ArrowUpRight size={14} aria-hidden="true" /></a></div>
   </div></footer>
@@ -321,47 +130,55 @@ function RecoveryDetails() {
 export default function App() {
   const [mode, setMode] = useState<'booking' | 'contact'>(recoveryRequested && params.has('enquiry') ? 'contact' : 'booking')
   const [service, setService] = useState(recoveryRequested ? dataRecovery.title : '')
-  const [requestId, setRequestId] = useState(0)
-
-  function requestBooking(title?: string) {
-    setMode('booking')
-    if (title) setService(title)
-    setRequestId(id => id + 1)
-  }
+  const requestId = 0
 
   useEffect(() => {
     const target = document.getElementById(location.hash.slice(1))
     if (target) target.scrollIntoView({ behavior: 'instant' })
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue
-        observer.unobserve(entry.target)
-        entry.target.animate([{ opacity: .72, translate: '0 10px' }, { opacity: 1, translate: '0 0' }], { duration: 380, easing: 'ease-out' })
-      }
-    }, { threshold: .12 })
-    document.querySelectorAll('[data-reveal]').forEach(element => {
-      if (element.getBoundingClientRect().top >= innerHeight) observer.observe(element)
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const lenis = new Lenis({ anchors: true })
+      lenis.on('scroll', ScrollTrigger.update)
+      const tick = (time: number) => lenis.raf(time * 1000)
+      gsap.ticker.add(tick)
+      gsap.utils.toArray<HTMLElement>('.section-heading, .service-card, .reason-grid li, .film-player').forEach(el => {
+        if (el.getBoundingClientRect().top < innerHeight) return
+        gsap.from(el, { autoAlpha: 0, y: 34, clipPath: 'inset(0 0 30% 0)', duration: .8, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: el, start: 'top 90%' } })
+      })
+      return () => { gsap.ticker.remove(tick); lenis.destroy() }
     })
-    return () => observer.disconnect()
+    mm.add('(prefers-reduced-motion: no-preference) and (pointer: fine)', () => {
+      const clean = gsap.utils.toArray<HTMLElement>('.magnetic').map(el => {
+        const move = (e: PointerEvent) => {
+          const r = el.getBoundingClientRect()
+          gsap.to(el, { x: (e.clientX - r.left - r.width / 2) * .18, y: (e.clientY - r.top - r.height / 2) * .28, duration: .3 })
+        }
+        const leave = () => gsap.to(el, { x: 0, y: 0, duration: .5 })
+        el.addEventListener('pointermove', move); el.addEventListener('pointerleave', leave)
+        return () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave) }
+      })
+      return () => clean.forEach(f => f())
+    })
+    return () => mm.revert()
   }, [])
 
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
-    <Header requestBooking={requestBooking} />
+    <Header />
     <main id="main" tabIndex={-1}>
       {recoveryPage ? <RecoveryDetails /> : <>
         <Hero />
-        <Services requestBooking={requestBooking} />
-        <Products requestBooking={requestBooking} />
-        <Showcase />
-        <Business requestBooking={requestBooking} />
-        <About />
+        <Products />
+        <Story />
+        <Desktop />
+        <Services />
+        <Why />
         <Film />
         <FAQ />
+        <Booking requestId={requestId} mode={mode} service={service} onMode={setMode} onService={setService} />
       </>}
-      {!recoveryPage && <Booking requestId={requestId} mode={mode} service={service} onMode={setMode} onService={setService} />}
     </main>
     <Footer />
+    <FloatingChat />
   </>
 }
