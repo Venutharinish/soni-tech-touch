@@ -87,7 +87,7 @@
   .card-body i { margin-top: auto; align-self: end; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--lime); color: var(--lime); transition: .25s; }
   .product-card:hover i { background: var(--lime); color: var(--night); transform: translateX(3px); }
 
-  .story { height: 560vh; position: relative; background: #010b06; }
+  .story { height: 320vh; position: relative; background: #010b06; }
   .story-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; padding: 84px 0 18px; background: radial-gradient(ellipse at 50% 62%, #123a22, #010b06 68%); }
   .story-copy { position: relative; z-index: 2; min-height: 150px; }
   .story-copy h2 { animation: rise .45s ease-out; }
@@ -97,7 +97,7 @@
   .part-label { position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; }
   .part-label b { position: absolute; transform: translate(-50%, -150%); white-space: nowrap; font-size: .72rem; font-weight: 600; padding: 4px 10px; border-radius: 20px; border: 1px solid var(--lime); background: rgb(3 21 13 / .85); }
   .part-label::before { content: ''; position: absolute; left: -3px; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px var(--lime); }
-  .story-foot { display: flex; align-items: center; gap: 16px; font-size: .72rem; color: #8fa396; }
+  .story-foot { padding-right: 66px; display: flex; align-items: center; gap: 16px; font-size: .72rem; color: #8fa396; }
   .story-foot a { min-height: 44px; display: grid; place-items: center; padding: 0 8px; color: var(--sage); }
   .story-bar { flex: 1; height: 2px; background: rgb(255 255 255 / .12); }
   .story-bar i { display: block; height: 100%; background: var(--lime); transform-origin: left; transform: scaleX(0); }

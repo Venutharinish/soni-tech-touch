@@ -23,7 +23,7 @@ export function createLaptopScene(canvas: HTMLCanvasElement) {
   const rim = new THREE.DirectionalLight(LIME, 2.4); rim.position.set(-5, 2, -4)
   scene.add(key, rim)
 
-  const metal = new THREE.MeshStandardMaterial({ color: 0x8d949a, metalness: .92, roughness: .32 })
+  const metal = new THREE.MeshStandardMaterial({ color: 0xaab1b6, metalness: 1, roughness: .28 })
   const dark = new THREE.MeshStandardMaterial({ color: 0x0c0f0e, metalness: .4, roughness: .55 })
   const keycap = new THREE.MeshStandardMaterial({ color: 0x15191a, metalness: .2, roughness: .6 })
   const board = new THREE.MeshStandardMaterial({ color: 0x17402a, metalness: .35, roughness: .5 })
@@ -98,10 +98,43 @@ export function createLaptopScene(canvas: HTMLCanvasElement) {
   const deck = new THREE.Group()
   deck.add(box(4.4, .07, 3, metal, 0, .06, 0, .03))
   deck.add(box(3.9, .012, 1.45, dark, 0, .097, -.45, .004))
-  const keys = new THREE.InstancedMesh(new RoundedBoxGeometry(.23, .035, .21, 2, .012), keycap, 70)
+  // A full keyboard: key widths are in units, with printed legends on top
+  const rows: [string, number][][] = [
+    'esc F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 del'.split(' ').map(k => [k, k === 'esc' ? 2 : 1]),
+    [...'` 1 2 3 4 5 6 7 8 9 0 - ='.split(' ').map(k => [k, 1] as [string, number]), ['backspace', 2]],
+    [['tab', 1.5], ...'Q W E R T Y U I O P [ ]'.split(' ').map(k => [k, 1] as [string, number]), ['\\', 1.5]],
+    [['caps', 1.8], ...'A S D F G H J K L ; \''.split(' ').map(k => [k, 1] as [string, number]), ['enter', 2.2]],
+    [['shift', 2.3], ...'Z X C V B N M , . /'.split(' ').map(k => [k, 1] as [string, number]), ['shift', 2.7]],
+    [['ctrl', 1.25], ['fn', 1.25], ['alt', 1.25], ['', 6], ['alt', 1.25], ['\u25C0', 1.33], ['\u25B2', 1.34], ['\u25B6', 1.33]],
+  ]
+  const unit = 3.8 / 15, pitch = .225
+  const keys = new THREE.InstancedMesh(new RoundedBoxGeometry(1, .035, 1, 3, .012), keycap, rows.flat().length)
+  const legend = document.createElement('canvas'); legend.width = 1520; legend.height = 540
+  const lg = legend.getContext('2d')!
+  lg.fillStyle = '#cfe9a0'; lg.textAlign = 'center'; lg.textBaseline = 'middle'
   const spot = new THREE.Object3D()
-  for (let i = 0; i < 70; i++) { spot.position.set(-1.755 + (i % 14) * .27, .115, -1.04 + Math.floor(i / 14) * .25); spot.updateMatrix(); keys.setMatrixAt(i, spot.matrix) }
-  deck.add(keys, box(1.55, .008, .9, new THREE.MeshStandardMaterial({ color: 0x70777d, metalness: .8, roughness: .22 }), 0, .1, .85, .004))
+  let n = 0
+  rows.forEach((row, r) => {
+    let x = 0
+    row.forEach(([label, w]) => {
+      spot.position.set(-1.9 + (x + w / 2) * unit, .115, -1.12 + (r + .5) * pitch)
+      spot.scale.set(w * unit - .03, 1, pitch - .03)
+      spot.updateMatrix(); keys.setMatrixAt(n++, spot.matrix)
+      lg.font = `500 ${label.length > 1 ? 24 : 34}px system-ui, sans-serif`
+      lg.fillText(label, (x + w / 2) * 1520 / 15, (r + .5) * 90)
+      x += w
+    })
+  })
+  const legendTexture = new THREE.CanvasTexture(legend); legendTexture.colorSpace = THREE.SRGBColorSpace; legendTexture.anisotropy = 8
+  const legends = new THREE.Mesh(new THREE.PlaneGeometry(3.8, pitch * 6), new THREE.MeshBasicMaterial({ map: legendTexture, transparent: true, depthWrite: false }))
+  legends.rotation.x = -Math.PI / 2; legends.position.set(0, .134, -1.12 + pitch * 3)
+  const trackpad = new THREE.MeshStandardMaterial({ color: 0x858c92, metalness: .85, roughness: .2 })
+  deck.add(keys, legends, box(1.6, .008, .95, trackpad, 0, .1, .83, .004))
+  // Hinge barrel and side ports
+  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(.055, .055, 3.5, 24), dark)
+  barrel.rotation.z = Math.PI / 2; barrel.position.set(0, .1, -1.49)
+  deck.add(barrel)
+  for (const side of [-2.205, 2.205]) for (const [z, len] of [[-.8, .22], [-.45, .14], [-.2, .14]]) deck.add(box(.012, .03, len, dark, side, .06, z, .003))
 
   // Lid with display, hinged at the back edge
   const hinge = new THREE.Group()
@@ -110,18 +143,24 @@ export function createLaptopScene(canvas: HTMLCanvasElement) {
   const art = document.createElement('canvas'); art.width = 1024; art.height = 660
   const g = art.getContext('2d')!
   g.fillStyle = '#03150d'; g.fillRect(0, 0, 1024, 660)
+  const haze = g.createRadialGradient(640, 330, 20, 640, 330, 620)
+  haze.addColorStop(0, '#2f6b1c'); haze.addColorStop(1, '#03150d')
+  g.fillStyle = haze; g.fillRect(0, 0, 1024, 660)
   g.globalCompositeOperation = 'lighter'
-  for (let i = 0; i < 150; i++) {
-    g.strokeStyle = `rgba(${90 + i},${200 + i / 3},40,.13)`; g.lineWidth = 5
-    g.beginPath(); g.moveTo(-40, 380 + i * 1.6)
-    g.bezierCurveTo(280, 60 + i * 2.6, 640, 640 - i * .8, 1070, 60 + i * 2); g.stroke()
+  for (const [y, lift, hue] of [[470, -250, 82], [250, 260, 96]]) {
+    for (let i = 0; i < 110; i++) {
+      g.strokeStyle = `hsla(${hue - i / 6},85%,${38 + i / 5}%,.07)`; g.lineWidth = 2 + (i % 5)
+      g.beginPath(); g.moveTo(-40, y + i * .9)
+      g.bezierCurveTo(260 + i, y + lift - i * 1.4, 660 - i, y - lift * .8 + i * 1.8, 1070, y + lift * .3 - i * .7)
+      g.stroke()
+    }
   }
   const texture = new THREE.CanvasTexture(art); texture.colorSpace = THREE.SRGBColorSpace
   const screenMaterial = new THREE.MeshBasicMaterial({ map: texture, toneMapped: false })
   const bezel = box(4.3, .01, 2.9, dark, 0, -.002, 1.5, .003)
   const screen = new THREE.Mesh(new THREE.PlaneGeometry(4.12, 2.66), screenMaterial)
   screen.rotation.x = Math.PI / 2; screen.position.set(0, -.012, 1.5)
-  lid.add(bezel, screen)
+  lid.add(bezel, screen, box(.05, .006, .05, keycap, 0, -.012, 2.89, .002))
   hinge.position.set(0, .12, -1.5); hinge.add(lid)
 
   mainboard.position.y = -.05; processor.position.y = -.01; memory.position.y = -.01; storage.position.y = -.02; cooling.position.y = -.15; battery.position.y = -.04
@@ -158,7 +197,7 @@ export function createLaptopScene(canvas: HTMLCanvasElement) {
     laptop.rotation.y = mix(-.9, .45, phase(p, 0, .4)) - phase(p, .4, .6) * .75 - phase(p, .82, 1) * .2
     laptop.position.y = -explode * .95 - open * .35 * (1 - explode)
     const fit = Math.max(1, 1.45 / camera.aspect)
-    const distance = (mix(13.5, 9.4, emerge) + explode * 4) * fit
+    const distance = (mix(13.5, 10.5, emerge) + explode * 4) * fit
     const tilt = mix(.22, .42, emerge) + explode * .12
     camera.position.set(0, Math.sin(tilt) * distance, Math.cos(tilt) * distance)
     camera.lookAt(0, .25, 0)
@@ -174,7 +213,7 @@ export function createLaptopScene(canvas: HTMLCanvasElement) {
 
   function dispose() {
     scene.traverse(o => { if (o instanceof THREE.Mesh) { o.geometry.dispose(); (o.material as THREE.Material).dispose() } })
-    texture.dispose(); pmrem.dispose(); renderer.dispose()
+    texture.dispose(); legendTexture.dispose(); pmrem.dispose(); renderer.dispose()
   }
   resize()
   return { render, resize, dispose }

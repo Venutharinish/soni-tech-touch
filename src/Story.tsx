@@ -34,7 +34,7 @@ export default function Story() {
         const progress = { value: 0 }
         const tween = gsap.to(progress, {
           value: 1, ease: 'none',
-          scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom bottom', scrub: .6 },
+          scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom bottom', scrub: .2 },
         })
         let visible = false, frame = 0
         const draw = (time: number) => {
