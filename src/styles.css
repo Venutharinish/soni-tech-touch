@@ -209,7 +209,6 @@
     .hero-scroll { display: none; }
     .inside-layout, .desktop-layout, .faq-layout, .contact-layout, .footer-main { grid-template-columns: 1fr; gap: 34px; }
     .desktop-visual { top: 68px; z-index: 2; }
-    .inside-visual { position: sticky; top: 68px; z-index: 2; background: var(--night); }
   }
   @media (max-width: 620px) {
     .card-grid, .service-grid, .reason-grid, .form-grid, .recovery-guides { grid-template-columns: 1fr; }
