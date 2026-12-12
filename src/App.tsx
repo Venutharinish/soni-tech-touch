@@ -7,7 +7,7 @@ import { ArrowRight, ArrowUpRight, ChevronDown, CircleHelp, Menu, MessageCircle,
 import Booking from './Booking'
 import Hero from './Hero'
 import Story from './Story'
-import { Desktop, Film, FloatingChat, Products, Services, Why } from './Sections'
+import { Desktop, Film, FloatingChat, Inside, Products, Services, Why } from './Sections'
 import { dataRecovery, phone, questions, tagline, telephone, whatsapp } from './siteContent'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -170,6 +170,7 @@ export default function App() {
         <Hero />
         <Products />
         <Story />
+        <Inside />
         <Desktop />
         <Services />
         <Why />
