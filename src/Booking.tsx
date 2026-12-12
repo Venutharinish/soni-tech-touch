@@ -51,7 +51,7 @@ export default function Booking({ requestId, mode, service, onMode, onService }:
       'Name: ' + name,
       'Phone: ' + telephoneNumber,
       email ? 'Email: ' + email : '',
-      booking ? 'Service: ' + service : '',
+      service ? 'Service: ' + service : '',
       'Details: ' + text,
     ].filter(Boolean).join('\n')
     setPrepared({ id: requestId, text: draftText })
@@ -103,10 +103,10 @@ export default function Booking({ requestId, mode, service, onMode, onService }:
             <label>Full name<input name="name" autoComplete="name" maxLength={80} required {...fieldState('name')} />{fieldError('name')}</label>
             <label>Phone number<input type="tel" name="phone" autoComplete="tel" maxLength={24} required {...fieldState('phone')} />{fieldError('phone')}</label>
             <label>Email <span className="optional">(optional)</span><input type="email" name="email" autoComplete="email" maxLength={160} {...fieldState('email')} />{fieldError('email')}</label>
-            {booking && <label>Service<select name="service" value={service} onChange={event => onService(event.target.value)} required {...fieldState('service')}>
-              <option value="">Select a service</option>
+            <label>Service {!booking && <span className="optional">(optional)</span>}<select name="service" value={service} onChange={event => onService(event.target.value)} required={booking} {...fieldState('service')}>
+              <option value="">{booking ? 'Select a service' : 'Choose a topic, if relevant'}</option>
               {services.map(({ title }) => <option key={title}>{title}</option>)}
-            </select>{fieldError('service')}</label>}
+            </select>{fieldError('service')}</label>
             <label className="form-full">{booking ? 'Tell us what you need' : 'Your message'}
               <textarea name="message" rows={4} minLength={10} maxLength={1000} required {...fieldState('message')} />
               {fieldError('message')}

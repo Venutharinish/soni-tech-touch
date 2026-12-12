@@ -1,8 +1,17 @@
-import { CalendarClock, CircuitBoard, CodeXml, HardDrive, Headset, Laptop, Network, Wrench } from 'lucide-react'
+import { CalendarClock, CircuitBoard, CodeXml, Database, HardDrive, Headset, Laptop, Network, Wrench } from 'lucide-react'
 
 export const phone = '+91 79041 06535'
 export const telephone = 'tel:+917904106535'
 export const whatsapp = (message: string) => 'https://wa.me/917904106535?text=' + encodeURIComponent(message)
+
+export const tagline = 'In Touch With The Future'
+export const dataRecovery = {
+  title: 'Data Recovery & Backup',
+  path: '/services/data-recovery-backup/',
+  slug: 'data-recovery-backup',
+  icon: Database,
+  description: 'Protect your valuable data with professional data recovery and reliable backup solutions. We help recover lost or inaccessible files and provide secure backup strategies to safeguard your personal and business data.',
+}
 
 export const services = [
   {
@@ -53,6 +62,7 @@ export const services = [
     description: 'Plan recurring checks and maintenance for the systems you rely on.',
     detail: 'Share the equipment you want covered and the kind of support you need. We can discuss scope, frequency and pricing with you.',
   },
+  dataRecovery,
 ] as const
 
 export const questions = [

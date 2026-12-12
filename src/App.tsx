@@ -4,8 +4,13 @@ import type { ReactNode } from 'react'
 import { ArrowDown, ArrowRight, ArrowUpRight, Cable, Check, ChevronDown, CircleHelp, ClipboardList, LifeBuoy, Menu, MessageCircle, Monitor, Play, ShieldCheck, X } from 'lucide-react'
 import Booking from './Booking'
 import Showcase from './Showcase'
-import { phone, questions, services, telephone, whatsapp } from './siteContent'
+import { dataRecovery, phone, questions, services, tagline, telephone, whatsapp } from './siteContent'
 
+const recoveryPage = location.pathname.replace(/\/+$/, '') === dataRecovery.path.slice(0, -1)
+const homeLink = (anchor: string) => recoveryPage ? '/' + anchor : anchor
+const params = new URLSearchParams(location.search)
+const recoveryRequested = params.get('service') === dataRecovery.slug
+const recoveryBooking = '/?service=' + dataRecovery.slug
 const navigation = [
   ['Home', '#top'],
   ['Products', '#products'],
@@ -38,9 +43,9 @@ const businessAreas = ['Workstation setup and upgrades', 'Networking and connect
 type Request = (service?: string) => void
 
 function Brand() {
-  return <a className="brand" href="#top">
-    <img src="/media/logo-champagne.webp" alt="" width="36" height="36" />
-    <span><strong>SONI TECH TOUCH</strong><small>Technology. Service. Excellence.</small></span>
+  return <a className="brand" href={homeLink('#top')}>
+    <img src="/media/logo.png" alt="" width="379" height="417" />
+    <span><strong>Soni Tech Touch</strong><small>{tagline}</small></span>
   </a>
 }
 
@@ -52,18 +57,27 @@ function Header({ requestBooking }: { requestBooking: Request }) {
   const [open, setOpen] = useState(false)
   const header = useRef<HTMLElement>(null)
   const menuButton = useRef<HTMLButtonElement>(null)
+  const servicesMenu = useRef<HTMLDetailsElement>(null)
+
+  function closeMenus() {
+    if (servicesMenu.current) servicesMenu.current.open = false
+    setOpen(false)
+  }
 
   useEffect(() => {
-    if (!open) return
     function closeOutside(event: PointerEvent) {
-      if (!header.current?.contains(event.target as Node)) setOpen(false)
+      if (!header.current?.contains(event.target as Node)) closeMenus()
     }
     document.addEventListener('pointerdown', closeOutside)
     return () => document.removeEventListener('pointerdown', closeOutside)
-  }, [open])
+  }, [])
 
   return <header className="site-header" ref={header} onKeyDown={event => {
-    if (event.key === 'Escape' && open) {
+    if (event.key !== 'Escape') return
+    if (servicesMenu.current?.open) {
+      servicesMenu.current.open = false
+      servicesMenu.current.querySelector('summary')?.focus()
+    } else if (open) {
       setOpen(false)
       menuButton.current?.focus()
     }
@@ -72,13 +86,19 @@ function Header({ requestBooking }: { requestBooking: Request }) {
       <Brand />
       <div className="header-actions">
         <a className="icon-button mobile-chat" aria-label="Chat on WhatsApp" href={whatsapp('Hi Soni Tech Touch, I’d like to make an enquiry.')} target="_blank" rel="noopener noreferrer"><MessageCircle size={20} aria-hidden="true" /></a>
-        <button ref={menuButton} className="icon-button menu-button" type="button" aria-expanded={open} aria-controls="main-nav" aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(!open)}>{open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
+        <button ref={menuButton} className="icon-button menu-button" type="button" aria-expanded={open} aria-controls="main-nav" aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => open ? closeMenus() : setOpen(true)}>{open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
       </div>
       <nav id="main-nav" className={open ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
-        {navigation.map(([name, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{name}</a>)}
-        <a href="#booking" className="button primary nav-book-mobile" onClick={() => { requestBooking(); setOpen(false) }}>Book a Service</a>
+        {navigation.map(([name, href]) => href === '#services' ? <details className="nav-services" ref={servicesMenu} key={href}>
+          <summary>{name} <ChevronDown size={14} aria-hidden="true" /></summary>
+          <div className="nav-services-links">
+            <a href={homeLink(href)} onClick={closeMenus}>All services</a>
+            <a href={dataRecovery.path} aria-current={recoveryPage ? 'page' : undefined} onClick={closeMenus}>{dataRecovery.title}</a>
+          </div>
+        </details> : <a key={href} href={homeLink(href)} onClick={closeMenus}>{name}</a>)}
+        <a href={homeLink('#booking')} className="button primary nav-book-mobile" onClick={() => { requestBooking(); closeMenus() }}>Book a Service</a>
       </nav>
-      <a href="#booking" className="button primary nav-book-desktop" onClick={() => requestBooking()}>Book a Service <ArrowUpRight size={15} aria-hidden="true" /></a>
+      <a href={homeLink('#booking')} className="button primary nav-book-desktop" onClick={() => { requestBooking(); closeMenus() }}>Book a Service <ArrowUpRight size={15} aria-hidden="true" /></a>
     </div>
   </header>
 }
@@ -113,16 +133,21 @@ function Services({ requestBooking }: { requestBooking: Request }) {
         <p className="section-copy">Find the right computer, fix the one you have, or plan the IT your business needs.</p>
       </header>
       <div className="service-grid">
-        {services.map(({ title, description, detail, icon: Icon }) => <article className="service-card" key={title} data-reveal>
-          <div className="card-icon"><Icon size={24} strokeWidth={1.55} aria-hidden="true" /></div>
-          <h3>{title}</h3>
-          <p>{description}</p>
-          <details className="service-detail">
-            <summary aria-label={'Learn More about ' + title}>Learn More <ChevronDown size={16} aria-hidden="true" /></summary>
-            <p>{detail}</p>
-            <ArrowLink href="#booking" onClick={() => requestBooking(title)}>Request this service</ArrowLink>
-          </details>
-        </article>)}
+        {services.map(service => {
+          const { title, description, icon: Icon } = service
+          return <article className="service-card" key={title} data-reveal>
+            <div className="card-icon"><Icon size={24} strokeWidth={1.55} aria-hidden="true" /></div>
+            <h3>{title}</h3>
+            <p>{description}</p>
+            {'path' in service ? <a className="arrow-link service-link" href={service.path} aria-label={'Learn More about ' + title}>
+              Learn More <ArrowUpRight size={15} aria-hidden="true" />
+            </a> : <details className="service-detail">
+              <summary aria-label={'Learn More about ' + title}>Learn More <ChevronDown size={16} aria-hidden="true" /></summary>
+              <p>{service.detail}</p>
+              <ArrowLink href="#booking" onClick={() => requestBooking(title)}>Request this service</ArrowLink>
+            </details>}
+          </article>
+        })}
       </div>
     </div>
   </section>
@@ -254,8 +279,9 @@ function Footer() {
     <div className="footer-main">
       <div><Brand /><p>Computer sales, repair and IT support.</p></div>
       <nav aria-label="Footer navigation">
-        {navigation.slice(1).map(([name, href]) => <a href={href} key={href}>{name}</a>)}
-        <a href="#faq">FAQs</a>
+        {navigation.slice(1).map(([name, href]) => <a href={homeLink(href)} key={href}>{name}</a>)}
+        <a href={dataRecovery.path}>{dataRecovery.title}</a>
+        <a href={homeLink('#faq')}>FAQs</a>
       </nav>
       <div className="footer-contact"><a href={telephone}>{phone}</a><a href={whatsapp('Hi Soni Tech Touch, I’d like to make an enquiry.')} target="_blank" rel="noopener noreferrer">WhatsApp <ArrowUpRight size={14} aria-hidden="true" /></a></div>
     </div>
@@ -263,9 +289,38 @@ function Footer() {
   </div></footer>
 }
 
+function RecoveryDetails() {
+  return <section className="section recovery-section" id="top" aria-labelledby="recovery-title">
+    <div className="shell">
+      <ArrowLink href="/#services">All services</ArrowLink>
+      <div className="recovery-intro">
+        <div className="card-icon"><dataRecovery.icon size={24} strokeWidth={1.55} aria-hidden="true" /></div>
+        <h1 id="recovery-title">{dataRecovery.title}</h1>
+        <p className="section-copy">{dataRecovery.description}</p>
+        <div className="actions">
+          <a className="button primary" href={recoveryBooking + '#booking'}>Book a Service <ArrowUpRight size={17} aria-hidden="true" /></a>
+          <a className="button secondary" href={recoveryBooking + '&enquiry=1#booking'}>Ask about your options</a>
+        </div>
+      </div>
+      <div className="recovery-guides">
+        <article className="service-card">
+          <h2>Lost or inaccessible files</h2>
+          <p>Tell us the device and what happened, such as accidental deletion, formatting, or a drive that no longer opens. Include the storage type if you know it, such as a hard disk, SSD, external drive, USB drive or memory card.</p>
+          <p>What can be recovered depends on the device and its condition. We’ll confirm the options for your case after reviewing the details.</p>
+        </article>
+        <article className="service-card">
+          <h2>Personal and business backups</h2>
+          <p>Tell us what you need to protect, how often it changes, and how quickly you need to get back to work after a loss.</p>
+          <p>If you’re considering cloud or automated backup, moving data to a new device, or planning for business disruptions, mention that in your enquiry so we can discuss what’s suitable and available.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+}
+
 export default function App() {
-  const [mode, setMode] = useState<'booking' | 'contact'>('booking')
-  const [service, setService] = useState('')
+  const [mode, setMode] = useState<'booking' | 'contact'>(recoveryRequested && params.has('enquiry') ? 'contact' : 'booking')
+  const [service, setService] = useState(recoveryRequested ? dataRecovery.title : '')
   const [requestId, setRequestId] = useState(0)
 
   function requestBooking(title?: string) {
@@ -295,15 +350,17 @@ export default function App() {
     <a className="skip-link" href="#main">Skip to content</a>
     <Header requestBooking={requestBooking} />
     <main id="main" tabIndex={-1}>
-      <Hero />
-      <Services requestBooking={requestBooking} />
-      <Products requestBooking={requestBooking} />
-      <Showcase />
-      <Business requestBooking={requestBooking} />
-      <About />
-      <Film />
-      <FAQ />
-      <Booking requestId={requestId} mode={mode} service={service} onMode={setMode} onService={setService} />
+      {recoveryPage ? <RecoveryDetails /> : <>
+        <Hero />
+        <Services requestBooking={requestBooking} />
+        <Products requestBooking={requestBooking} />
+        <Showcase />
+        <Business requestBooking={requestBooking} />
+        <About />
+        <Film />
+        <FAQ />
+      </>}
+      {!recoveryPage && <Booking requestId={requestId} mode={mode} service={service} onMode={setMode} onService={setService} />}
     </main>
     <Footer />
   </>
