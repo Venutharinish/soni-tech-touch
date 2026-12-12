@@ -106,15 +106,15 @@ function Header({ requestBooking }: { requestBooking: Request }) {
 function Hero() {
   return <section className="hero" id="top" aria-labelledby="hero-title">
     <picture className="hero-art">
-      <source media="(max-width: 720px)" srcSet="/media/white-workstation-mobile.webp" />
-      <img src="/media/white-workstation-960.webp" srcSet="/media/white-workstation-960.webp 960w, /media/white-workstation-1536.webp 1536w" sizes="100vw" width="1536" height="1024" alt="" fetchPriority="high" />
+      <source media="(max-width: 720px)" srcSet="/media/cobalt-workstation-mobile.webp" />
+      <img src="/media/cobalt-workstation-960.webp" srcSet="/media/cobalt-workstation-960.webp 960w, /media/cobalt-workstation-1536.webp 1536w" sizes="100vw" width="1536" height="1024" alt="" fetchPriority="high" />
     </picture>
     <div className="hero-lines" aria-hidden="true" />
     <div className="shell hero-inner">
       <div className="hero-copy">
-        <p className="eyebrow">Soni Tech Touch</p>
-        <h1 id="hero-title">Technology Meets <em>Excellence.</em></h1>
-        <p>Premium technology. Expert service. Exceptional experiences. Discover reliable technology solutions designed for your personal and business needs.</p>
+        <p className="eyebrow">Engineered for excellence</p>
+        <h1 id="hero-title">Beyond Ordinary <em>Technology.</em></h1>
+        <p>Premium technology, expert service and reliable IT solutions for homes, professionals and growing businesses.</p>
         <div className="actions">
           <a className="button primary" href="#services">Explore Our Services <ArrowUpRight size={17} aria-hidden="true" /></a>
           <a className="button secondary" href="#contact">Contact Us</a>
@@ -162,7 +162,7 @@ function Products({ requestBooking }: { requestBooking: Request }) {
       </header>
       <div className="product-grid">
         {products.map(product => <article className="product-card" key={product.title} data-reveal>
-          <img src={'/media/champagne-' + product.image + '.webp'} alt="" loading="lazy" width="960" height="640" decoding="async" />
+          <img src={'/media/' + product.image + '-960.webp'} alt="" loading="lazy" width="960" height="640" decoding="async" />
           <div>
             <h3>{product.title}</h3>
             <p>{product.caption}</p>
@@ -196,7 +196,7 @@ function About() {
   return <>
     <section className="section about-section" id="about" aria-labelledby="about-title">
       <div className="shell about-layout">
-        <div className="about-image" data-reveal><img src="/media/champagne-repair.webp" width="960" height="640" alt="Illustration of a technician working on laptop hardware" loading="lazy" decoding="async" /></div>
+        <div className="about-image" data-reveal><img src="/media/repair-960.webp" width="960" height="640" alt="Illustration of a technician working on laptop hardware" loading="lazy" decoding="async" /></div>
         <div data-reveal>
           <p className="eyebrow">Why choose Soni Tech Touch</p>
           <h2 id="about-title">Care in <em>every detail.</em></h2>
@@ -251,7 +251,7 @@ function Film() {
       <div><p className="eyebrow">Brand film</p><h2 id="film-title">Technology in <em>motion.</em></h2><p className="section-copy">A 30-second look at Soni Tech Touch.</p></div>
       <div>
         <div className="film-player">
-          <video ref={player} aria-label="Soni Tech Touch brand film" controls={started} tabIndex={started ? 0 : -1} playsInline preload="none" poster="/media/champagne-hero-960.webp" src="/media/soni-tech-touch-film.mp4" onError={() => setFailed(true)}>
+          <video ref={player} aria-label="Soni Tech Touch brand film" controls={started} tabIndex={started ? 0 : -1} playsInline preload="none" poster="/media/cobalt-workstation-960.webp" src="/media/soni-tech-touch-film.mp4" onError={() => setFailed(true)}>
             <track kind="captions" src="/media/film-en.vtt" srcLang="en" label="English" />
           </video>
           {!started && !failed && <button type="button" className="film-play" onClick={() => void play()}><span><Play size={22} fill="currentColor" aria-hidden="true" /></span>Watch the film</button>}

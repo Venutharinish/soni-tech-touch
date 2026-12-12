@@ -79,7 +79,7 @@ export default function Showcase() {
             {components.map((part, i) => <div className={'hardware part-' + i} key={part} />)}
             <div className="model-lid"><div /></div>
           </div>
-        </div>{!enhanced && <img className="showcase-fallback" src="/media/champagne-inside.webp" alt="Illustration of internal laptop components" loading="lazy" />}
+        </div>{!enhanced && <img className="showcase-fallback" src="/media/inside-960.webp" alt="Illustration of internal laptop components" loading="lazy" />}
         {(!enhanced || chapter === 2 || chapter === 3) && <ul className="component-labels" aria-label="Laptop components">{components.map((part) => <li key={part}>{part}</li>)}</ul>}
       </div>
     </div></div>
