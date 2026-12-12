@@ -50,6 +50,39 @@ export function Products() {
   </section></LazyMotion>
 }
 
+// [problem, service, what we do, what to send us, marker x %, marker y %]
+const fixes = [
+  ['Slow to start or load', 'SSD upgrade', 'We check your current drive and discuss a faster solid-state drive that fits your model.', 'your laptop model and how old it is', 19, 63],
+  ['Freezes with many apps open', 'Memory (RAM) upgrade', 'We check how much memory your laptop has and whether it can take more.', 'your model and the apps you use', 66, 61],
+  ['Battery drains quickly', 'Battery check', 'We check the battery and charging, then discuss replacement if it is needed.', 'your model and how long a charge lasts', 48, 72],
+  ['Hot or noisy', 'Cooling service', 'We look at the fan and airflow, clean out dust and check for faults.', 'your model and when it gets hot', 27, 50],
+  ['Will not switch on', 'Fault diagnosis', 'We trace the fault first, then tell you the work and cost before going ahead.', 'your model and what happened before it stopped', 48, 53],
+] as const
+
+export function Inside() {
+  const [active, setActive] = useState(0)
+  const [, service, , , x, y] = fixes[active]
+  return <section className="section inside-section" id="inside" aria-labelledby="inside-title">
+    <div className="shell">
+      <header className="section-heading"><div><p className="eyebrow">Repairs &amp; upgrades</p><h2 id="inside-title">Laptop trouble? <em>Start here.</em></h2></div>
+        <p className="section-copy">Choose what you are seeing. We will show you how we can help.</p></header>
+      <div className="inside-layout">
+        <div className="inside-visual">
+          <img {...picture('repair', '(max-width: 900px) 100vw, 55vw')} alt="Illustration of a technician repairing an open laptop" style={{ transformOrigin: `${x}% ${y}%` }} />
+          <span className="inside-marker" style={{ left: `${x}%`, top: `${y}%` }} aria-hidden="true" />
+          <span className="inside-tag">{service}</span>
+        </div>
+        <ul className="fix-list">{fixes.map(([problem, name, text, send], i) => <li key={problem} className={i === active ? 'is-active' : undefined}>
+          <button type="button" aria-expanded={i === active} onClick={() => setActive(i)}><h3>{problem}</h3><span>{name}</span></button>
+          {i === active && <div className="fix-detail"><p>{text}</p><p><b>Send us:</b> {send}.</p>
+            <a className="button primary" href={whatsapp(`Hi Soni Tech Touch, my laptop problem: ${problem}. I’d like to ask about ${name}.`)} target="_blank" rel="noopener noreferrer">Ask on WhatsApp <ArrowUpRight size={16} aria-hidden="true" /></a>
+          </div>}
+        </li>)}</ul>
+      </div>
+    </div>
+  </section>
+}
+
 // [name, text, image, zoom, origin x %, origin y %]
 const hardware = [
   ['Graphics card', 'For games, design and video work. Tell us your software and we will suggest a suitable class.', 'desktop', 2, 40, 55],

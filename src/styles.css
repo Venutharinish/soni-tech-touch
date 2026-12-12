@@ -87,23 +87,33 @@
   .card-body i { margin-top: auto; align-self: end; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--lime); color: var(--lime); transition: .25s; }
   .product-card:hover i { background: var(--lime); color: var(--night); transform: translateX(3px); }
 
-  .story { height: 560vh; position: relative; background: #010b06; }
+  .story { height: 230vh; position: relative; background: #010b06; }
   .story-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; padding: 84px 0 18px; background: radial-gradient(ellipse at 50% 62%, #123a22, #010b06 68%); }
   .story-copy { position: relative; z-index: 2; min-height: 150px; }
   .story-copy h2 { animation: rise .45s ease-out; }
   .story-copy > p:last-child { max-width: 440px; color: var(--muted); margin-top: 8px; }
   .story-stage { flex: 1; min-height: 0; position: relative; }
   .story-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .part-label { position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; }
-  .part-label b { position: absolute; transform: translate(-50%, -150%); white-space: nowrap; font-size: .72rem; font-weight: 600; padding: 4px 10px; border-radius: 20px; border: 1px solid var(--lime); background: rgb(3 21 13 / .85); }
-  .part-label::before { content: ''; position: absolute; left: -3px; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px var(--lime); }
-  .story-foot { display: flex; align-items: center; gap: 16px; font-size: .72rem; color: #8fa396; }
+  .story-foot { padding-right: 66px; display: flex; align-items: center; gap: 16px; font-size: .72rem; color: #8fa396; }
   .story-foot a { min-height: 44px; display: grid; place-items: center; padding: 0 8px; color: var(--sage); }
   .story-bar { flex: 1; height: 2px; background: rgb(255 255 255 / .12); }
   .story-bar i { display: block; height: 100%; background: var(--lime); transform-origin: left; transform: scaleX(0); }
   .story-still img { width: 100%; max-width: 760px; height: auto; border-radius: 20px; margin-block: 28px; }
   .story-still li { display: grid; margin-bottom: 14px; }
   .story-still li span { color: var(--muted); }
+
+  .inside-layout { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: start; }
+  .inside-visual { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 24px; border: 1px solid var(--line); }
+  .inside-visual img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.25); transition: transform .7s ease; }
+  .inside-marker { position: absolute; width: 54px; height: 54px; margin: -27px; border-radius: 50%; border: 2px solid var(--lime); box-shadow: 0 0 22px var(--lime), inset 0 0 16px rgb(193 239 67 / .6); transition: left .5s, top .5s; }
+  .inside-tag { position: absolute; left: 16px; bottom: 16px; padding: 8px 16px; border-radius: 10px; background: var(--lime); color: var(--night); font-weight: 700; font-size: .85rem; }
+  .fix-list li { border: 1px solid var(--line); border-radius: 14px; margin-bottom: 10px; }
+  .fix-list li.is-active { border-color: var(--lime); background: rgb(48 72 58 / .3); }
+  .fix-list button { display: block; width: 100%; text-align: left; padding: 14px 18px; cursor: pointer; }
+  .fix-list button span { font-size: .8rem; color: var(--lime); }
+  .fix-detail { padding: 0 18px 18px; color: var(--muted); font-size: .9rem; }
+  .fix-detail p { margin-bottom: 10px; }
+  .fix-detail b { color: var(--white); }
 
   .desktop-section { background: linear-gradient(180deg, var(--night), #092416 50%, var(--night)); }
   .desktop-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: start; }
@@ -197,15 +207,14 @@
     .hero-inner { grid-template-columns: 1fr; padding-top: 34px; gap: 40px; }
     .hero-scene { margin: 16px -12px 30px; }
     .hero-scroll { display: none; }
-    .desktop-layout, .faq-layout, .contact-layout, .footer-main { grid-template-columns: 1fr; gap: 34px; }
+    .inside-layout, .desktop-layout, .faq-layout, .contact-layout, .footer-main { grid-template-columns: 1fr; gap: 34px; }
     .desktop-visual { top: 68px; z-index: 2; }
   }
   @media (max-width: 620px) {
     .card-grid, .service-grid, .reason-grid, .form-grid, .recovery-guides { grid-template-columns: 1fr; }
     .actions .button { flex: 1 1 100%; }
     .promises li { flex-direction: column; align-items: start; gap: 8px; }
-    .part-label b { font-size: .62rem; padding: 2px 7px; }
-  }
+    }
 }
 
 @keyframes float { 50% { translate: 0 -10px; } }
