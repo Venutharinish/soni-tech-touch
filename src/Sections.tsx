@@ -124,7 +124,7 @@ const serviceCards = [
   ['Desktop servicing', 'Power, noise, temperature and stability checks.', 'desktop-service'],
   ['Hardware troubleshooting', 'We trace the fault first, then discuss the fix.', 'hardware-diagnostics'],
   ['SSD & RAM upgrades', 'Compatible storage and memory for your model.', 'ssd-ram'],
-  ['Software support', 'Operating systems, drivers, applications and setup.', 'software-support'],
+  ['Software support', 'Operating systems, drivers, applications and setup.', 'software-support-v2'],
   ['Annual Maintenance & IT Support', 'Planned computer maintenance and ongoing IT support for homes and businesses.', 'amc'],
   ['Chip-Level Service', 'Hardware fault diagnosis and board-level repair assessment.', 'chip-level'],
   ['Custom & Gaming PCs', 'Build a PC around your budget, software and workload.', 'gaming-pc'],
