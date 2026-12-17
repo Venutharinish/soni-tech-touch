@@ -4,7 +4,7 @@ import { LazyMotion, domAnimation, m, useReducedMotion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowRight, ArrowUpRight, ClipboardList, LifeBuoy, MessageCircle, Play, ShieldCheck, Star } from 'lucide-react'
-import { coreMint, whatsapp } from './siteContent'
+import { coreMint, dataRecovery, whatsapp } from './siteContent'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -141,6 +141,7 @@ export function Services() {
         <img {...picture(image, '(max-width: 700px) 100vw, 33vw')} alt="" />
         <div><h3>{title}</h3><p>{text}</p><Enquire about={title} label="Enquire" /></div>
       </article>)}</div>
+      <a className="recovery-link" href={dataRecovery.path}><dataRecovery.icon size={24} aria-hidden="true" /><span><b>{dataRecovery.title}</b>Lost files or no backup plan? Start here.</span><ArrowRight size={18} aria-hidden="true" /></a>
     </div>
   </section>
 }
