@@ -175,7 +175,7 @@ export default function App() {
         <Film />
         <FAQ />
         <Booking requestId={requestId} mode={mode} service={service} onMode={setMode} onService={setService} />
-        <section className="shell privacy-notice" id="privacy" aria-labelledby="privacy-title"><h2 id="privacy-title">Privacy notice</h2><p>The booking form prepares an enquiry in your browser. Your message is shared with Soni Tech Touch when you choose to send it through WhatsApp. Please do not include passwords, payment details or other sensitive information. For privacy questions, contact <a href={'mailto:' + email}>{email}</a>.</p></section>
+        <section className="shell privacy-notice" id="privacy" aria-labelledby="privacy-title"><h2 id="privacy-title">Privacy notice</h2><p>The booking form prepares an enquiry in your browser. Your message is shared with Soni Tech Touch when you choose to send it through WhatsApp. Please do not include passwords, payment details or other sensitive information. If you allow optional Google Analytics, we measure visits and enquiry clicks without sending your form contents or WhatsApp messages. You can <a href="#privacy" data-analytics-preferences>change your analytics preferences</a> at any time. For privacy questions, contact <a href={'mailto:' + email}>{email}</a>.</p></section>
       </>}
     </main>
     <Footer />
