@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { ArrowUpRight, Check, MessageCircle, Phone } from 'lucide-react'
-import { phone, services, telephone, whatsapp } from './siteContent'
+import { ArrowUpRight, Check, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { address, email, hours, mapUrl, phone, services, telephone, whatsapp } from './siteContent'
 
 type BookingProps = {
   requestId: number
@@ -86,6 +86,9 @@ export default function Booking({ requestId, mode, service, onMode, onService }:
         <div className="contact-links">
           <a href={telephone}><Phone size={19} aria-hidden="true" /><span><small>Call Soni Tech Touch</small>{phone}</span><ArrowUpRight size={16} aria-hidden="true" /></a>
           <a href={whatsapp('Hi Soni Tech Touch, I’d like to make an enquiry.')} target="_blank" rel="noopener noreferrer"><MessageCircle size={19} aria-hidden="true" /><span><small>Send us a message</small>Chat on WhatsApp</span><ArrowUpRight size={16} aria-hidden="true" /></a>
+          <a href={mapUrl} target="_blank" rel="noopener noreferrer"><MapPin size={19} aria-hidden="true" /><span><small>Visit our shop · Get directions</small>{address}</span><ArrowUpRight size={16} aria-hidden="true" /></a>
+          <div className="contact-info"><Clock size={19} aria-hidden="true" /><span><small>Working hours</small>{hours}</span></div>
+          <a href={'mailto:' + email}><Mail size={19} aria-hidden="true" /><span><small>Email</small>{email}</span><ArrowUpRight size={16} aria-hidden="true" /></a>
         </div>
       </div>
       <div className="booking-panel" id="booking">
@@ -113,7 +116,7 @@ export default function Booking({ requestId, mode, service, onMode, onService }:
             </label>
           </div>
           <button type="submit" className="button primary">Prepare {booking ? 'booking request' : 'message'} <ArrowUpRight size={17} aria-hidden="true" /></button>
-          <p className="form-note">Review your details here, then send your request on WhatsApp. Service bookings are confirmed by our team.</p>
+          <p className="form-note">Review your details here, then send your request on WhatsApp. Service bookings are confirmed by our team. <a href="#privacy">Privacy notice</a>.</p>
         </form>
         {draft && <section className="booking-confirmation" aria-labelledby="confirmation-title">
           <Check size={24} aria-hidden="true" />

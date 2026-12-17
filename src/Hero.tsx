@@ -1,16 +1,11 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowRight, Headset, Laptop, Settings, Wrench } from 'lucide-react'
+import { ArrowRight, MapPin, Wrench } from 'lucide-react'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const promises = [
-  [Laptop, 'Laptops & Desktops', 'Sales and honest advice'],
-  [Wrench, 'Service & Repair', 'Diagnosis before work'],
-  [Settings, 'Upgrades & Support', 'RAM, SSD and software'],
-  [Headset, 'After-Sales Help', 'Ask us any time'],
-] as const
+const milestones = [['Since 2022', 'Serving customers'], ['1,000+', 'Systems repaired'], ['150+', 'Happy Clients'], ['Salem', 'Local sales & service']] as const
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null)
@@ -52,14 +47,15 @@ export default function Hero() {
     <div className="hero-glow" aria-hidden="true" data-depth="-14" />
     <div className="shell hero-inner">
       <div className="hero-copy">
-        <p className="eyebrow hero-fade">Computer &amp; Laptop Sales and Service</p>
-        <h1 id="hero-title"><span className="mask"><span className="hero-line">In Touch With</span></span> <span className="mask"><em className="hero-line">The Future.</em></span></h1>
-        <p className="hero-motto hero-fade">Power. Precision. <b>Performance.</b></p>
-        <p className="hero-fade">Your technology. Our expertise. Discover computing solutions for work, study and everyday life.</p>
+        <p className="eyebrow hero-fade">Computer Sales &amp; Service · Salem</p>
+        <h1 id="hero-title"><span className="hero-line">Your trusted</span> <em className="hero-line">computer &amp; laptop</em> <span className="hero-line">experts in Salem.</span></h1>
+        <p className="hero-motto hero-fade">In Touch With <b>The Future.</b></p>
+        <p className="hero-fade">Computer sales, professional repairs, custom PC builds, data recovery and business IT support — all under one roof.</p>
         <div className="actions hero-fade">
-          <a className="button primary magnetic" href="#products">Explore Products <ArrowRight size={17} aria-hidden="true" /></a>
+          <a className="button primary magnetic" href="#booking">Book a Service <ArrowRight size={17} aria-hidden="true" /></a>
           <a className="button secondary magnetic" href="#services"><Wrench size={16} aria-hidden="true" /> Explore Services</a>
         </div>
+        <p className="hero-location hero-fade"><MapPin size={16} aria-hidden="true" /> Pallapatti, Salem · Mon–Sat, 10 AM–7 PM</p>
       </div>
       <div className="hero-scene">
         <div className="hero-camera">
@@ -75,8 +71,8 @@ export default function Hero() {
           <span className="hero-floor" aria-hidden="true" />
         </div>
       </div>
-      <a className="hero-scroll" href="#products" aria-label="Scroll to products"><span /></a>
+      <a className="hero-scroll" href="#services" aria-label="Scroll to services"><span /></a>
     </div>
-    <ul className="shell promises">{promises.map(([Icon, title, text]) => <li key={title}><Icon size={28} strokeWidth={1.5} aria-hidden="true" /><span><b>{title}</b>{text}</span></li>)}</ul>
+    <ul className="shell business-milestones">{milestones.map(([value, label]) => <li key={value}><strong>{value}</strong><span>{label}</span></li>)}</ul>
   </section>
 }

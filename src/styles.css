@@ -226,3 +226,33 @@
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
 @keyframes sweep { from { background-position: 150% 0; } to { background-position: -150% 0; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Salem-focused homepage upgrade */
+.hero-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.hero h1 { font-size: clamp(2.3rem, 4.1vw, 3.9rem); font-style: normal; line-height: 1.12; letter-spacing: -.035em; }
+.hero-line { display: block; font-style: normal; }
+.hero-line:is(em) { font-style: italic; }
+.hero-copy > p { max-width: 540px; }
+.hero-location { display: flex; align-items: center; gap: 8px; font-size: .88rem; margin-top: 22px; }
+.hero-location svg { flex-shrink: 0; color: var(--lime); }
+.business-milestones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); position: relative; }
+.business-milestones li { padding: 20px 14px; border-right: 1px solid var(--line); }
+.business-milestones li:last-child { border-right: 0; }
+.business-milestones strong { display: block; color: var(--lime); font-size: clamp(1.25rem, 2.3vw, 2rem); font-weight: 750; line-height: 1.3; }
+.business-milestones span { display: block; color: var(--muted); font-size: .9rem; }
+.coremint-panel { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 42px; padding: clamp(24px, 5vw, 52px); border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(140deg,#173322,#081c12); }
+.coremint-powered { color: var(--muted); margin: 12px 0 20px; }
+.coremint-list { list-style: none; margin: 14px 0 24px; color: var(--muted); }
+.coremint-list li { margin: 8px 0; }
+.coremint-list li::before { content: '✓'; color: var(--lime); font-weight: bold; margin-right: 10px; }
+.contact-info { display: flex; align-items: center; gap: 12px; padding: 15px 18px; border: 1px solid var(--line); border-radius: 12px; }
+.contact-info svg { flex-shrink: 0; color: var(--lime); }
+.contact-info small { display: block; font-size: .77rem; color: var(--muted); }
+.privacy-notice { padding: 24px 0 46px; color: var(--muted); font-size: .9rem; }
+.privacy-notice h2 { font-size: 1.2rem; margin-bottom: 10px; }
+.privacy-notice a,.form-note a { text-decoration: underline; }
+.footer-contact p { color: var(--muted); font-size: .85rem; }
+@media (max-width: 1240px) { .main-nav { gap: 16px; } }
+@media (max-width: 1080px) { .main-nav.is-open { gap: 4px; } .business-milestones { grid-template-columns: repeat(2, minmax(0, 1fr)); } .business-milestones li:nth-child(2) { border-right: 0; } .business-milestones li:nth-child(-n+2) { border-bottom: 1px solid var(--line); } }
+@media (max-width: 900px) { .hero-inner,.coremint-panel { grid-template-columns: minmax(0,1fr); } .hero h1 { font-size: clamp(2.2rem, 6vw, 3.7rem); } }
+@media (max-width: 620px) { .business-milestones li { padding: 16px 10px; } .business-milestones span { font-size: .82rem; } }
