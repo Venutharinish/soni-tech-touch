@@ -55,6 +55,7 @@ export default function Booking({ requestId, mode, service, onMode, onService }:
       'Details: ' + text,
     ].filter(Boolean).join('\n')
     setPrepared({ id: requestId, text: draftText })
+    document.dispatchEvent(new CustomEvent('stt:analytics', { detail: booking ? 'booking_request_prepared' : 'enquiry_request_prepared' }))
     requestAnimationFrame(() => confirmation.current?.focus())
   }
 
@@ -124,7 +125,7 @@ export default function Booking({ requestId, mode, service, onMode, onService }:
           <p>Review the details below, then send your request on WhatsApp.</p>
           <details className="draft-preview"><summary>Preview your message</summary><p>{draft}</p></details>
           <div className="actions">
-            <a className="button primary" href={whatsapp(draft)} target="_blank" rel="noopener noreferrer">Send on WhatsApp <ArrowUpRight size={17} aria-hidden="true" /></a>
+            <a className="button primary" href={whatsapp(draft)} data-analytics-event={booking ? 'booking_whatsapp_click' : 'whatsapp_click'} target="_blank" rel="noopener noreferrer">Send on WhatsApp <ArrowUpRight size={17} aria-hidden="true" /></a>
             <button className="button secondary" type="button" onClick={edit}>Edit details</button>
           </div>
         </section>}
