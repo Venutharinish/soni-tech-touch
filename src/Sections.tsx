@@ -120,16 +120,16 @@ export function Desktop() {
 }
 
 const serviceCards = [
-  ['Laptop servicing', 'Slow performance, heating, battery, screen or keyboard trouble.', 'laptop-service'],
-  ['Desktop servicing', 'Power, noise, temperature and stability checks.', 'desktop-service'],
-  ['Hardware troubleshooting', 'We trace the fault first, then discuss the fix.', 'hardware-diagnostics'],
-  ['SSD & RAM upgrades', 'Compatible storage and memory for your model.', 'ssd-ram'],
-  ['Software support', 'Operating systems, drivers, applications and setup.', 'software-support-v2'],
-  ['Annual Maintenance & IT Support', 'Planned computer maintenance and ongoing IT support for homes and businesses.', 'amc'],
-  ['Chip-Level Service', 'Hardware fault diagnosis and board-level repair assessment.', 'chip-level'],
-  ['Custom & Gaming PCs', 'Build a PC around your budget, software and workload.', 'gaming-pc'],
-  ['CCTV Installation', 'Discuss surveillance requirements for homes and businesses.', 'cctv'],
-  ['Networking & NAS', 'Local networks, shared storage and business connectivity.', 'networking-nas'],
+  ['Laptop servicing', 'Slow performance, heating, battery, screen or keyboard trouble.', 'laptop-service', 'laptop-sales-service'],
+  ['Desktop servicing', 'Power, noise, temperature and stability checks.', 'desktop-service', 'desktop-sales-service'],
+  ['Hardware troubleshooting', 'We trace the fault first, then discuss the fix.', 'hardware-diagnostics', 'hardware-troubleshooting'],
+  ['SSD & RAM upgrades', 'Compatible storage and memory for your model.', 'ssd-ram', 'ssd-ram-upgrades'],
+  ['Software support', 'Operating systems, drivers, applications and setup.', 'software-support-v2', 'software-support'],
+  ['Annual Maintenance & IT Support', 'Planned computer maintenance and ongoing IT support for homes and businesses.', 'amc', 'annual-maintenance-it-support'],
+  ['Chip-Level Service', 'Hardware fault diagnosis and board-level repair assessment.', 'chip-level', 'chip-level-service'],
+  ['Custom & Gaming PCs', 'Build a PC around your budget, software and workload.', 'gaming-pc', 'custom-gaming-pcs'],
+  ['CCTV Installation', 'Discuss surveillance requirements for homes and businesses.', 'cctv', 'cctv-installation'],
+  ['Networking & NAS', 'Local networks, shared storage and business connectivity.', 'networking-nas', 'networking-nas'],
 ] as const
 
 export function Services() {
@@ -137,9 +137,9 @@ export function Services() {
     <div className="shell">
       <header className="section-heading"><div><p className="eyebrow">Service &amp; repair</p><h2 id="services-title">One place for <em>all your IT needs.</em></h2></div>
         <p className="section-copy">Tell us the model and what is happening. We discuss the work, timing and cost before we begin.</p></header>
-      <div className="service-grid">{serviceCards.map(([title, text, image]) => <article className="service-card" key={title}>
+      <div className="service-grid">{serviceCards.map(([title, text, image, slug]) => <article className="service-card" key={title}>
         <img {...picture(image, '(max-width: 700px) 100vw, 33vw')} alt="" />
-        <div><h3>{title}</h3><p>{text}</p><Enquire about={title} label="Enquire" /></div>
+        <div><h3><a href={`/services/${slug}/`}>{title}</a></h3><p>{text}</p><div className="service-card-links"><Enquire about={title} label="Enquire" /><a className="arrow-link" href={`/services/${slug}/`} aria-label={`Details about ${title}`}>Details <ArrowRight size={15} aria-hidden="true" /></a></div></div>
       </article>)}</div>
       <a className="recovery-link" href={dataRecovery.path}><dataRecovery.icon size={24} aria-hidden="true" /><span><b>{dataRecovery.title}</b>Lost files or no backup plan? Start here.</span><ArrowRight size={18} aria-hidden="true" /></a>
     </div>
@@ -166,7 +166,7 @@ export function Why() {
 export function CoreMint() {
   return <section className="section coremint-section" id="coremint" aria-labelledby="coremint-title"><div className="shell coremint-panel">
     <div><p className="eyebrow">Our digital solutions venture</p><h2 id="coremint-title">CoreMint <em>Technologies</em></h2><p className="coremint-powered">Powered by Soni Tech Touch</p><h3>Complete Digital Solution.</h3></div>
-    <div><p className="section-copy">Build your business with the right digital tools.</p><ul className="coremint-list"><li>Website &amp; e-commerce development</li><li>Billing and accounting software</li><li>Custom business software</li><li>Business automation</li></ul><Enquire about={coreMint} label="Enquire About CoreMint Technologies" className="button primary" /></div>
+    <div><p className="section-copy">Build your business with the right digital tools.</p><ul className="coremint-list"><li><a href="/services/website-development/">Website development</a> &amp; <a href="/services/ecommerce-development/">e-commerce development</a></li><li><a href="/services/billing-accounting-software/">Billing and accounting software</a></li><li>Custom business software</li><li>Business automation</li></ul><Enquire about={coreMint} label="Enquire About CoreMint Technologies" className="button primary" /><a className="arrow-link" href="/services/coremint-technologies/">Explore CoreMint Technologies <ArrowRight size={15} aria-hidden="true" /></a></div>
   </div></section>
 }
 
