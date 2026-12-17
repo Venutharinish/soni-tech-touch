@@ -120,14 +120,14 @@ export function Desktop() {
 }
 
 const serviceCards = [
-  ['Laptop servicing', 'Slow performance, heating, battery, screen or keyboard trouble.', 'repair'],
-  ['Desktop servicing', 'Power, noise, temperature and stability checks.', 'desktop'],
-  ['Hardware troubleshooting', 'We trace the fault first, then discuss the fix.', 'inside'],
-  ['SSD & RAM upgrades', 'Compatible storage and memory for your model.', 'inside'],
-  ['Software support', 'Operating systems, drivers, applications and setup.', 'laptop'],
+  ['Laptop servicing', 'Slow performance, heating, battery, screen or keyboard trouble.', 'laptop-service'],
+  ['Desktop servicing', 'Power, noise, temperature and stability checks.', 'desktop-service'],
+  ['Hardware troubleshooting', 'We trace the fault first, then discuss the fix.', 'hardware-diagnostics'],
+  ['SSD & RAM upgrades', 'Compatible storage and memory for your model.', 'ssd-ram'],
+  ['Software support', 'Operating systems, drivers, applications and setup.', 'software-support'],
   ['Annual Maintenance & IT Support', 'Planned computer maintenance and ongoing IT support for homes and businesses.', 'amc'],
   ['Chip-Level Service', 'Hardware fault diagnosis and board-level repair assessment.', 'chip-level'],
-  ['Custom & Gaming PCs', 'Build a PC around your budget, software and workload.', 'desktop'],
+  ['Custom & Gaming PCs', 'Build a PC around your budget, software and workload.', 'gaming-pc'],
   ['CCTV Installation', 'Discuss surveillance requirements for homes and businesses.', 'cctv'],
   ['Networking & NAS', 'Local networks, shared storage and business connectivity.', 'networking-nas'],
 ] as const
