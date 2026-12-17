@@ -4,7 +4,7 @@ import { LazyMotion, domAnimation, m, useReducedMotion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowRight, ArrowUpRight, ClipboardList, LifeBuoy, MessageCircle, Play, ShieldCheck, Star } from 'lucide-react'
-import { dataRecovery, whatsapp } from './siteContent'
+import { coreMint, dataRecovery, whatsapp } from './siteContent'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -39,7 +39,7 @@ export function Products() {
       <header className="section-heading"><div><p className="eyebrow">Our products</p><h2 id="products-title">Technology for <em>every need.</em></h2></div>
         <p className="section-copy">Ask us for current options, compatibility and availability.</p></header>
       <div className="card-grid">{cards.map(([title, text, image, href], i) => <m.div key={title}
-        initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .55, delay: i * .08 }}>
+        initial={false} whileInView={reduced ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .55, delay: i * .08 }}>
         <a className="product-card" href={href} onPointerMove={tilt} onPointerLeave={untilt}>
           <span className="card-image"><img {...picture(image, '(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 25vw')} alt="" /></span>
           <span className="card-body"><h3>{title}</h3><span>{text}</span><i><ArrowRight size={17} aria-hidden="true" /></i></span>
@@ -125,13 +125,17 @@ const serviceCards = [
   ['Hardware troubleshooting', 'We trace the fault first, then discuss the fix.', 'inside'],
   ['SSD & RAM upgrades', 'Compatible storage and memory for your model.', 'inside'],
   ['Software support', 'Operating systems, drivers, applications and setup.', 'laptop'],
-  ['Computer maintenance', 'Cleaning and recurring checks to keep systems reliable.', 'repair'],
+  ['Annual Maintenance & IT Support', 'Planned computer maintenance and ongoing IT support for homes and businesses.', 'repair'],
+  ['Chip-Level Service', 'Hardware fault diagnosis and board-level repair assessment.', 'inside'],
+  ['Custom & Gaming PCs', 'Build a PC around your budget, software and workload.', 'desktop'],
+  ['CCTV Installation', 'Discuss surveillance requirements for homes and businesses.', 'repair'],
+  ['Networking & NAS', 'Local networks, shared storage and business connectivity.', 'inside'],
 ] as const
 
 export function Services() {
   return <section className="section services-section" id="services" aria-labelledby="services-title">
     <div className="shell">
-      <header className="section-heading"><div><p className="eyebrow">Service &amp; repair</p><h2 id="services-title">Keep your devices at <em>their best.</em></h2></div>
+      <header className="section-heading"><div><p className="eyebrow">Service &amp; repair</p><h2 id="services-title">One place for <em>all your IT needs.</em></h2></div>
         <p className="section-copy">Tell us the model and what is happening. We discuss the work, timing and cost before we begin.</p></header>
       <div className="service-grid">{serviceCards.map(([title, text, image]) => <article className="service-card" key={title}>
         <img {...picture(image, '(max-width: 700px) 100vw, 33vw')} alt="" />
@@ -153,10 +157,17 @@ export function Why() {
   return <section className="section" id="about" aria-labelledby="about-title">
     <div className="shell">
       <header className="section-heading"><div><p className="eyebrow">About us</p><h2 id="about-title">Why choose <em>Soni Tech Touch?</em></h2></div>
-        <p className="section-copy">Computer and laptop sales and service, with support for homes, professionals and businesses.</p></header>
+        <p className="section-copy">Serving individuals, students, professionals and businesses in Salem since 2022. Technology advice tailored to the way you work.</p></header>
       <ul className="reason-grid">{reasons.map(([Icon, title, text]) => <li key={title}><Icon size={28} strokeWidth={1.5} aria-hidden="true" /><h3>{title}</h3><p>{text}</p></li>)}</ul>
     </div>
   </section>
+}
+
+export function CoreMint() {
+  return <section className="section coremint-section" id="coremint" aria-labelledby="coremint-title"><div className="shell coremint-panel">
+    <div><p className="eyebrow">Our digital solutions venture</p><h2 id="coremint-title">CoreMint <em>Technologies</em></h2><p className="coremint-powered">Powered by Soni Tech Touch</p><h3>Complete Digital Solution.</h3></div>
+    <div><p className="section-copy">Build your business with the right digital tools.</p><ul className="coremint-list"><li>Website &amp; e-commerce development</li><li>Billing and accounting software</li><li>Custom business software</li><li>Business automation</li></ul><Enquire about={coreMint} label="Enquire About CoreMint Technologies" className="button primary" /></div>
+  </div></section>
 }
 
 export function Film() {

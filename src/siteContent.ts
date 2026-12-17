@@ -1,9 +1,14 @@
-import { CalendarClock, CircuitBoard, CodeXml, Database, HardDrive, Headset, Laptop, Network, Wrench } from 'lucide-react'
+import { CalendarClock, CircuitBoard, CodeXml, Database, HardDrive, Headset, Laptop, Network, Wrench, Camera } from 'lucide-react'
 
 export const phone = '+91 79041 06535'
 export const telephone = 'tel:+917904106535'
 export const whatsapp = (message: string) => 'https://wa.me/917904106535?text=' + encodeURIComponent(message)
 
+export const address = '75, GV Complex, Cinnery Vayal Main Road, Pallapatti, Salem – 9'
+export const email = 'sonitechtouch@gmail.com'
+export const hours = 'Monday–Saturday, 10 AM–7 PM'
+export const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Soni Tech Touch, ' + address + ', Tamil Nadu, India')
+export const coreMint = 'CoreMint Technologies – Digital Solutions'
 export const tagline = 'In Touch With The Future'
 export const dataRecovery = {
   title: 'Data Recovery & Backup',
@@ -62,10 +67,15 @@ export const services = [
     description: 'Plan recurring checks and maintenance for the systems you rely on.',
     detail: 'Share the equipment you want covered and the kind of support you need. We can discuss scope, frequency and pricing with you.',
   },
+  { title: 'Chip-Level Service', icon: CircuitBoard, description: 'Board-level fault diagnosis and repair assessment.', detail: 'Share your device model and symptoms.' },
+  { title: 'CCTV Installation', icon: Camera, description: 'Surveillance solutions for homes and businesses.', detail: 'Share your site and coverage requirements.' },
+  { title: 'Networking & NAS', icon: Network, description: 'Local networks, shared storage and backup solutions.', detail: 'Tell us about your network, users and storage needs.' },
+  { title: coreMint, icon: CodeXml, description: 'Website development, billing software and business automation.', detail: 'Tell us your digital project requirements.' },
   dataRecovery,
 ] as const
 
 export const questions = [
+  ['Where is your shop located?', address + '. We are open ' + hours + '.'],
   ['How do I book a service?', 'Use the booking form to prepare your request, then send it to us on WhatsApp. We’ll follow up about availability and confirm the next step with you.'],
   ['What information should I share for a repair?', 'Include your device make and model, what went wrong and when the issue started. Keep passwords, payment details and other sensitive information out of your message.'],
   ['Can you recommend a custom PC or upgrade?', 'Yes. Tell us what you use your computer for, what you already own and your budget. We can discuss compatible options and current availability.'],

@@ -7,8 +7,8 @@ import { ArrowRight, ArrowUpRight, ChevronDown, CircleHelp, Menu, MessageCircle,
 import Booking from './Booking'
 import Hero from './Hero'
 import Story from './Story'
-import { Desktop, Film, FloatingChat, Inside, Products, Services, Why } from './Sections'
-import { dataRecovery, phone, questions, tagline, telephone, whatsapp } from './siteContent'
+import { CoreMint, Desktop, Film, FloatingChat, Inside, Products, Services, Why } from './Sections'
+import { address, email, hours, dataRecovery, phone, questions, tagline, telephone, whatsapp } from './siteContent'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -23,7 +23,7 @@ const menus: Record<string, [string, string][]> = {
   Products: [['Laptops', '#laptops'], ['Desktops', '#desktops'], ['Upgrades', '#upgrades'], ['All products', '#products']],
   Services: [['Service & repair', '#services'], [dataRecovery.title, dataRecovery.path], ['Book a service', '#booking']],
 }
-const links: [string, string][] = [['Video', '#video'], ['About', '#about'], ['Contact', '#contact']]
+const links: [string, string][] = [['About', '#about'], ['CoreMint Technologies', '#coremint'], ['Video', '#video'], ['Contact', '#contact']]
 const resolve = (href: string) => href.startsWith('#') ? homeLink(href) : href
 
 function Brand() {
@@ -67,7 +67,7 @@ function Header() {
           </m.div>}</AnimatePresence></LazyMotion>
         </div>)}
         {links.map(([name, href]) => <a key={name} href={homeLink(href)} onClick={close}>{name}</a>)}
-        <a className="button primary nav-cta" href={enquiry} target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <ArrowRight size={16} aria-hidden="true" /></a>
+        <a className="button primary nav-cta" href={homeLink('#booking')} onClick={close}>Book a Service <ArrowRight size={16} aria-hidden="true" /></a>
       </nav>
     </div>
   </header>
@@ -92,7 +92,7 @@ function Footer() {
       <nav aria-label="Footer navigation">
         {[...menus.Products.slice(0, 3), ...menus.Services.slice(0, 2), ...links, ['FAQs', '#faq']].map(([name, href]) => <a href={resolve(href)} key={name}>{name}</a>)}
       </nav>
-      <div className="footer-contact"><a href={telephone}>{phone}</a><a href={enquiry} target="_blank" rel="noopener noreferrer"><MessageCircle size={15} aria-hidden="true" /> WhatsApp</a><a href="https://sonitechtouch.in/">sonitechtouch.in</a></div>
+      <div className="footer-contact"><a href={telephone}>{phone}</a><a href={enquiry} target="_blank" rel="noopener noreferrer"><MessageCircle size={15} aria-hidden="true" /> WhatsApp</a><a href={'mailto:' + email}>{email}</a><p>{address}<br />{hours}</p><a href={homeLink('#privacy')}>Privacy notice</a></div>
     </div>
     <div className="footer-meta"><span>&copy; {new Date().getFullYear()} Soni Tech Touch</span><a href="#top">Back to top <ArrowUpRight size={14} aria-hidden="true" /></a></div>
   </div></footer>
@@ -141,10 +141,7 @@ export default function App() {
       lenis.on('scroll', ScrollTrigger.update)
       const tick = (time: number) => lenis.raf(time * 1000)
       gsap.ticker.add(tick)
-      gsap.utils.toArray<HTMLElement>('.section-heading, .service-card, .reason-grid li, .film-player').forEach(el => {
-        if (el.getBoundingClientRect().top < innerHeight) return
-        gsap.from(el, { autoAlpha: 0, y: 34, clipPath: 'inset(0 0 30% 0)', duration: .8, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: el, start: 'top 90%' } })
-      })
+
       return () => { gsap.ticker.remove(tick); lenis.destroy() }
     })
     mm.add('(prefers-reduced-motion: no-preference) and (pointer: fine)', () => {
@@ -168,15 +165,17 @@ export default function App() {
     <main id="main" tabIndex={-1}>
       {recoveryPage ? <RecoveryDetails /> : <>
         <Hero />
+        <Services />
         <Products />
         <Story />
         <Inside />
         <Desktop />
-        <Services />
         <Why />
+        <CoreMint />
         <Film />
         <FAQ />
         <Booking requestId={requestId} mode={mode} service={service} onMode={setMode} onService={setService} />
+        <section className="shell privacy-notice" id="privacy" aria-labelledby="privacy-title"><h2 id="privacy-title">Privacy notice</h2><p>The booking form prepares an enquiry in your browser. Your message is shared with Soni Tech Touch when you choose to send it through WhatsApp. Please do not include passwords, payment details or other sensitive information. For privacy questions, contact <a href={'mailto:' + email}>{email}</a>.</p></section>
       </>}
     </main>
     <Footer />
