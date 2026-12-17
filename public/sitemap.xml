@@ -1,2 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://sonitechtouch.in/</loc></url><url><loc>https://sonitechtouch.in/services/data-recovery-backup/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://sonitechtouch.in/</loc></url>
+  <url><loc>https://sonitechtouch.in/services/data-recovery-backup/</loc></url>
+  <url><loc>https://sonitechtouch.in/services/laptop-sales-service/</loc></url>
+  <url><loc>https://sonitechtouch.in/services/desktop-sales-service/</loc></url>
+  <url><loc>https://sonitechtouch.in/services/hardware-troubleshooting/</loc></url>
+  <url><loc>https://sonitechtouch.in/services/ssd-ram-upgrades/</loc></url>
+  <url><loc>https://sonitechtouch.in/services/software-support/</loc></url>
+  <url><loc>https://sonitechtouch.in/services/annual-maintenance-it-support/</loc></url>
+  <url><loc>https://sonitechtouch.in/services/chip-level-service/</loc></url>
+  <url><loc>https://sonitechtouch.in/services/custom-gaming-pcs/</loc></url>
+  <url><loc>https://sonitechtouch.in/services/cctv-installation/</loc></url>
+  <url><loc>https://sonitechtouch.in/services/networking-nas/</loc></url>
+  <url><loc>https://sonitechtouch.in/services/coremint-technologies/</loc></url>
+  <url><loc>https://sonitechtouch.in/services/website-development/</loc></url>
+  <url><loc>https://sonitechtouch.in/services/ecommerce-development/</loc></url>
+  <url><loc>https://sonitechtouch.in/services/billing-accounting-software/</loc></url>
+</urlset>
