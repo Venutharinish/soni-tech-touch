@@ -7,6 +7,7 @@ export const whatsapp = (message: string) => 'https://wa.me/917904106535?text=' 
 export const address = '75, GV Complex, Cinnery Vayal Main Road, Pallapatti, Salem – 9'
 export const email = 'sonitechtouch@gmail.com'
 export const hours = 'Monday–Saturday, 10 AM–7 PM'
+export const googleReviewUrl = 'https://g.page/r/CcQkZ8qar0AiEAI/review'
 export const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Soni Tech Touch, ' + address + ', Tamil Nadu, India')
 export const coreMint = 'CoreMint Technologies – Digital Solutions'
 export const tagline = 'In Touch With The Future'

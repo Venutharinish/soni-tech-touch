@@ -8,7 +8,7 @@ import Booking from './Booking'
 import Hero from './Hero'
 import Story from './Story'
 import { CoreMint, Desktop, Film, FloatingChat, Inside, Products, Services, Why } from './Sections'
-import { address, email, hours, dataRecovery, phone, questions, tagline, telephone, whatsapp } from './siteContent'
+import { address, email, googleReviewUrl, hours, dataRecovery, phone, questions, tagline, telephone, whatsapp } from './siteContent'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -92,7 +92,7 @@ function Footer() {
       <nav aria-label="Footer navigation">
         {[...menus.Products.slice(0, 3), ...menus.Services.slice(0, 2), ...links, ['FAQs', '#faq']].map(([name, href]) => <a href={resolve(href)} key={name}>{name}</a>)}
       </nav>
-      <div className="footer-contact"><a href={telephone}>{phone}</a><a href={enquiry} target="_blank" rel="noopener noreferrer"><MessageCircle size={15} aria-hidden="true" /> WhatsApp</a><a href={'mailto:' + email}>{email}</a><p>{address}<br />{hours}</p><a href={homeLink('#privacy')}>Privacy notice</a></div>
+      <div className="footer-contact"><a href={telephone}>{phone}</a><a href={enquiry} target="_blank" rel="noopener noreferrer"><MessageCircle size={15} aria-hidden="true" /> WhatsApp</a><a href={'mailto:' + email}>{email}</a><p>{address}<br />{hours}</p><a href={googleReviewUrl} target="_blank" rel="noopener noreferrer">Review us on Google</a><a href={homeLink('#privacy')}>Privacy notice</a></div>
     </div>
     <div className="footer-meta"><span>&copy; {new Date().getFullYear()} Soni Tech Touch</span><a href="#top">Back to top <ArrowUpRight size={14} aria-hidden="true" /></a></div>
   </div></footer>
